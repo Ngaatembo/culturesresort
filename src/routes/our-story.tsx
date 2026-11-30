@@ -62,12 +62,12 @@ function OurStory() {
                 welcomed with a cup of maheu the moment they arrive. Nothing is rushed to the table
                 before it is ready. Around it, carved wood, woven fibre and hand-dyed cloth from
                 across the continent are part of the fabric of the place, not decoration added
-                afterwards.
+                afterwards. The same spirit extends beyond the table: Cultures hosts weddings, roora, birthdays and private functions, and the team also provides catering at customers' own venues.
               </p>
               <p className="border-l-2 border-ochre pl-6 text-foreground">
                 Established in 2018 and still run by the family that founded it, Cultures Resort
-                brings traditional African food, hospitality and culture together in a relaxed
-                outdoor setting in Harare.
+                brings traditional African dining, celebrations and catering together through warm
+                hospitality in Harare.
               </p>
             </div>
           </Reveal>
