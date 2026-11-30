@@ -75,7 +75,9 @@ export const placeOrder = createServerFn({ method: "POST" })
 
     const itemById = new Map(menuItems.map((item) => [item.id, item]));
     if (itemById.size !== menuItemIds.length) {
-      throw new Error("One or more items are no longer available. Refresh the menu and try again.");
+      throw new Error(
+        "One or more items are no longer available. Refresh the menu and try again.",
+      );
     }
 
     const { results: optionRows } = await db
@@ -103,10 +105,14 @@ export const placeOrder = createServerFn({ method: "POST" })
         : undefined;
 
       if (line.optionId !== undefined && !selectedOption) {
-        throw new Error("A selected portion is no longer available. Refresh the menu and try again.");
+        throw new Error(
+          "A selected portion is no longer available. Refresh the menu and try again.",
+        );
       }
       if (!selectedOption && options.length > 1) {
-        throw new Error("Please choose a portion for each item before placing your order.");
+        throw new Error(
+          "Please choose a portion for each item before placing your order.",
+        );
       }
       if (!selectedOption && options.length === 1) {
         selectedOption = options[0];
@@ -114,7 +120,9 @@ export const placeOrder = createServerFn({ method: "POST" })
 
       const priceCents = selectedOption?.price_cents ?? item.price_cents;
       if (!Number.isSafeInteger(priceCents) || priceCents <= 0) {
-        throw new Error(`${item.name} needs a confirmed price. Please ask Cultures Resort on WhatsApp.`);
+        throw new Error(
+          `${item.name} needs a confirmed price. Please ask Cultures Resort on WhatsApp.`,
+        );
       }
 
       return {
@@ -148,7 +156,11 @@ export const placeOrder = createServerFn({ method: "POST" })
       );
     } catch (error) {
       // Do not leave a visible order with missing line items.
-      await db.prepare("DELETE FROM orders WHERE id = ?").bind(orderId).run().catch(() => undefined);
+      await db
+        .prepare("DELETE FROM orders WHERE id = ?")
+        .bind(orderId)
+        .run()
+        .catch(() => undefined);
       throw error;
     }
 
@@ -160,14 +172,15 @@ export const placeOrder = createServerFn({ method: "POST" })
         `${customerName} (${customerPhone})`,
         "",
         ...pricedLines.map(
-          (line) => `${line.qty} x ${line.name} — $${((line.priceCents * line.qty) / 100).toFixed(2)}`,
+          (line) =>
+            `${line.qty} x ${line.name} — ${((line.priceCents * line.qty) / 100).toFixed(2)}`,
         ),
         "",
         `Total: $${(totalCents / 100).toFixed(2)}`,
         notes ? `Notes: ${notes}` : null,
       ]
         .filter((line) => line !== null)
-        .join("\\n"),
+        .join("\n"),
     );
     await Promise.allSettled([pushPromise, emailPromise]);
 
