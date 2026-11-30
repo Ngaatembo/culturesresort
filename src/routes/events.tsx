@@ -54,6 +54,7 @@ function Events() {
   const { business, eventTypes, visitDetails } = useSiteSettings();
   const [siteEvents, setSiteEvents] = useState<SiteEventRow[]>([]);
   const [sent, setSent] = useState(false);
+  const [bookingReference, setBookingReference] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -147,7 +148,7 @@ function Events() {
         </div>
       </section>
 
-      <section className="bg-background pb-20 lg:pb-28">
+      <section id="event-enquiry" className="bg-background pb-20 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:px-10">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow rule-ochre text-primary">What we can host</p>
@@ -228,6 +229,11 @@ function Events() {
               {sent ? (
                 <div className="mt-8 border-l-2 border-ochre bg-secondary p-6">
                   <p className="eyebrow text-primary">Enquiry received</p>
+                  {bookingReference !== null ? (
+                    <p className="mt-2 text-sm font-medium text-foreground">
+                      Your reference: #{bookingReference}
+                    </p>
+                  ) : null}
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     Thank you — your event enquiry has been saved and the team will confirm with you
                     directly. To reach them sooner, call{" "}
@@ -257,7 +263,10 @@ function Events() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSent(false)}
+                    onClick={() => {
+                      setSent(false);
+                      setBookingReference(null);
+                    }}
                     className="eyebrow mt-6 border border-border px-5 py-3"
                   >
                     Send another enquiry
@@ -278,16 +287,18 @@ function Events() {
                     setError(null);
                     setSubmitting(true);
                     try {
-                      await createBooking({
+                      const result = await createBooking({
                         data: {
                           eventType: String(data.get("type") ?? eventTypes[0]),
                           guestName: name,
                           guestPhone: phone,
                           eventDate: String(data.get("date") ?? "") || undefined,
                           guests: data.get("guests") ? Number(data.get("guests")) : undefined,
+                          requirements: `Venue preference: ${String(data.get("venue") ?? "Not sure yet")}`,
                           message: String(data.get("message") ?? "").trim() || undefined,
                         },
                       });
+                      setBookingReference(result.bookingId);
                       setSent(true);
                     } catch (err) {
                       setError(
@@ -317,6 +328,19 @@ function Events() {
                     <Field label="Approx. guests" name="guests" type="number" min={1} max={500} />
                   </div>
                   <Field label="Preferred date" name="date" type="date" />
+
+                  <label className="block">
+                    <span className="eyebrow text-muted-foreground">Where would you like to host?</span>
+                    <select
+                      name="venue"
+                      defaultValue="Not sure yet"
+                      className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm rounded-full transition-colors focus:border-primary"
+                    >
+                      <option>At Cultures Resort</option>
+                      <option>At my venue (off-site catering)</option>
+                      <option>Not sure yet</option>
+                    </select>
+                  </label>
 
                   <label className="block">
                     <span className="eyebrow text-muted-foreground">
