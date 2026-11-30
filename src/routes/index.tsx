@@ -217,6 +217,9 @@ function Home() {
                 Take a 1-min tour
               </button>
             </div>
+            <Link to="/events" className="eyebrow mt-5 inline-block text-bone/75 underline decoration-ochre underline-offset-4 transition-colors hover:text-bone">
+              Planning a celebration? Explore events & catering →
+            </Link>
           </Reveal>
           <Reveal delay={340}>
             <ul className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-bone/15 pt-6 text-xs">
