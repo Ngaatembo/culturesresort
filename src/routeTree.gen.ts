@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as CateringRouteImport } from './routes/catering'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MenuRouteImport } from './routes/menu'
@@ -58,6 +59,11 @@ const ContactRoute = ContactRouteImport.update({
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CateringRoute = CateringRouteImport.update({
+  id: '/catering',
+  path: '/catering',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperienceRoute = ExperienceRouteImport.update({
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/catering': typeof CateringRoute
   '/experience': typeof ExperienceRoute
   '/gallery': typeof GalleryRoute
   '/menu': typeof MenuRoute
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/catering': typeof CateringRoute
   '/experience': typeof ExperienceRoute
   '/gallery': typeof GalleryRoute
   '/menu': typeof MenuRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/catering': typeof CateringRoute
   '/experience': typeof ExperienceRoute
   '/gallery': typeof GalleryRoute
   '/menu': typeof MenuRoute
@@ -294,6 +303,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/events'
+    | '/catering'
     | '/experience'
     | '/gallery'
     | '/menu'
@@ -325,6 +335,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/events'
+    | '/catering'
     | '/experience'
     | '/gallery'
     | '/menu'
@@ -357,6 +368,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/events'
+    | '/catering'
     | '/experience'
     | '/gallery'
     | '/menu'
@@ -390,6 +402,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  CateringRoute: typeof CateringRoute
   ExperienceRoute: typeof ExperienceRoute
   GalleryRoute: typeof GalleryRoute
   MenuRoute: typeof MenuRoute
@@ -428,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catering': {
+      id: '/catering'
+      path: '/catering'
+      fullPath: '/catering'
+      preLoaderRoute: typeof CateringRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experience': {
@@ -664,6 +684,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  CateringRoute: CateringRoute,
   ExperienceRoute: ExperienceRoute,
   GalleryRoute: GalleryRoute,
   MenuRoute: MenuRoute,
