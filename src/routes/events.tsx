@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Reveal } from "@/components/reveal";
-import cateringBuffetLine from "@/assets/catering-buffet-line.jpg";
 import { images } from "@/lib/gallery";
 import { createBooking } from "@/lib/data/bookings";
 import { listPublicEvents, type SiteEventRow } from "@/lib/data/site-events";
