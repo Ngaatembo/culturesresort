@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Cultures Resort | Traditional African Restaurant in Harare",
+        content: "Cultures Resort | African Hospitality, Dining & Events in Harare",
       },
       {
         property: "og:description",
@@ -220,7 +220,7 @@ function Home() {
           </Reveal>
           <Reveal delay={340}>
             <ul className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-bone/15 pt-6 text-xs">
-              {["Traditional clay pot dining", "Open air garden", "Events & catering"].map((stat, i) => (
+              {["Traditional clay pot dining", "Open-air garden", "Events & catering"].map((stat, i) => (
                 <li key={stat} className="flex items-center gap-3">
                   {i > 0 ? (
                     <span className="text-ochre/60" aria-hidden="true">
