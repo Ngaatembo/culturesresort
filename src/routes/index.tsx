@@ -570,41 +570,48 @@ function Home() {
         </div>
       </section>
 
-      {/* Events & catering — promoted earlier so customers discover these services before leaving the page */}
-      <section className="bg-secondary py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 lg:grid-cols-2 lg:gap-14 lg:px-10">
-          <Reveal className="overflow-hidden rounded-2xl">
-            <LazyImg
-              src={cateringBuffetLine}
-              alt="A Cultures Resort catering buffet prepared for a gathering"
-              className="aspect-[16/11] w-full object-cover"
-            />
-          </Reveal>
-          <Reveal delay={100}>
-            <p className="eyebrow rule-ochre text-primary">Events & catering</p>
-            <h2 className="mt-6 max-w-xl font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
-              Bring people together, wherever you gather.
+      {/* Three ways to experience Cultures: dining, celebrations and catering. */}
+      <section className="bg-secondary py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-10">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow rule-ochre text-primary">Discover Cultures</p>
+            <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
+              Three ways to bring people together.
             </h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-              Planning a wedding, roora, birthday or business function? Host at Cultures Resort or
-              ask about catering at your own venue. Tell the team what you have in mind and they
-              will discuss the arrangements with you.
+            <p className="mt-5 leading-relaxed text-muted-foreground">
+              Come for a meal, gather for a meaningful occasion, or let Cultures bring the food
+              to your venue. However you come together, start here.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="/events#event-enquiry"
-                className="eyebrow rounded-full bg-primary px-7 py-4 text-primary-foreground transition-colors hover:opacity-90"
-              >
-                Enquire about an event
-              </a>
-              <Link
-                to="/events"
-                className="eyebrow rounded-full border border-border px-7 py-4 transition-colors hover:bg-background"
-              >
-                Explore events & catering
-              </Link>
-            </div>
           </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <Reveal className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <LazyImg src={foodMainImg} alt="A traditional African meal served at Cultures Resort" className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="p-6">
+                <p className="eyebrow text-primary">01 · Dining</p>
+                <h3 className="mt-3 font-display text-2xl">Gather around the table.</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Explore traditional African dishes, browse the menu and plan your visit.</p>
+                <Link to="/menu" className="eyebrow mt-6 inline-block border-b border-primary pb-2 text-primary">Explore dining →</Link>
+              </div>
+            </Reveal>
+            <Reveal delay={90} className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <LazyImg src={images.pavilionWide} alt="The garden and dining pavilion at Cultures Resort" className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="p-6">
+                <p className="eyebrow text-primary">02 · Events & celebrations</p>
+                <h3 className="mt-3 font-display text-2xl">Make room for the moment.</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Bring family, friends or colleagues together for weddings, roora and private functions.</p>
+                <Link to="/events" className="eyebrow mt-6 inline-block border-b border-primary pb-2 text-primary">Explore events →</Link>
+              </div>
+            </Reveal>
+            <Reveal delay={180} className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <LazyImg src={cateringBuffetLine} alt="A catering buffet prepared by the Cultures Resort team" className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="p-6">
+                <p className="eyebrow text-primary">03 · Catering</p>
+                <h3 className="mt-3 font-display text-2xl">Bring Cultures to your occasion.</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Arrange catering at Cultures or ask the team to serve your gathering at another venue.</p>
+                <Link to="/catering" className="eyebrow mt-6 inline-block border-b border-primary pb-2 text-primary">Explore catering →</Link>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
