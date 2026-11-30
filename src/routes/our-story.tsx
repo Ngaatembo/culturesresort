@@ -33,7 +33,7 @@ function OurStory() {
       <PageHeader
         eyebrow="Our story"
         title="Built around a table, not a trend"
-        intro="Cultures Resort is a traditional African restaurant in Hillside, Harare — a place for food, craft and company."
+        intro="Cultures Resort is an African hospitality destination in Hillside, Harare — bringing people together through dining, celebrations and catering."
         image={images.staffPotOnHead}
         imageAlt="A staff member in traditional dress balancing a clay pot on her head at the resort's entrance"
       />
