@@ -101,11 +101,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "google-site-verification",
         content: "U18W25sd32DDZQb74gvqswGyt8wnVJHY3Lf4nCVVmBo",
       },
-      { title: "Cultures Resort | Traditional African Restaurant in Harare" },
+      { title: "Cultures Resort | African Hospitality Destination in Harare" },
       {
         name: "description",
         content:
-          "Cultures Resort is a Traditional African Restaurant offering charcoal-grilled meats and stews, served with traditional African delicacies from across Africa. Hillside, Harare, Zimbabwe.",
+          "Cultures Resort is an African hospitality destination in Hillside, Harare, offering traditional dining, weddings, roora, private celebrations and on-site or off-site catering.",
       },
       { property: "og:site_name", content: "Cultures Resort" },
       { property: "og:type", content: "website" },
@@ -152,6 +152,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Restaurant",
           name: "Cultures Resort",
           servesCuisine: "Traditional African",
+          description: "An African hospitality destination bringing people together through traditional dining, celebrations and catering in Hillside, Harare.",
+          makesOffer: [
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Event hosting and celebrations" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "On-site and off-site catering" } },
+          ],
           url: "https://culturesresort.co.zw/",
           image: "https://culturesresort.co.zw/assets/entrance-banana-leaves-CTmydJxm.jpg",
           telephone: "+263772951308",

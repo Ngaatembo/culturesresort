@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Reveal } from "@/components/reveal";
-import cateringBuffetLine from "@/assets/catering-buffet-line.jpg";
+import { images } from "@/lib/gallery";
 import { createBooking } from "@/lib/data/bookings";
 import { listPublicEvents, type SiteEventRow } from "@/lib/data/site-events";
 import { useSiteSettings } from "@/lib/site-settings-query";
@@ -13,17 +13,17 @@ export const Route = createFileRoute("/events")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/events" }],
     meta: [
-      { title: "Events, Functions & Catering | Cultures Resort, Harare" },
+      { title: "Events & Celebrations | Cultures Resort, Harare" },
       {
         name: "description",
         content:
-          "Birthdays, family gatherings, weddings, roora and functions at Cultures Resort, Hillside, Harare — hosted on the grounds or catered at your own venue.",
+          "Weddings, roora, birthdays and private functions at Cultures Resort in Hillside, Harare. Explore the setting and enquire about hosting your occasion.",
       },
-      { property: "og:title", content: "Events, Functions & Catering | Cultures Resort" },
+      { property: "og:title", content: "Events & Celebrations | Cultures Resort" },
       {
         property: "og:description",
         content:
-          "Group bookings, celebrations and off-site catering in and beyond an African garden setting in Harare.",
+          "Bring people together for weddings, roora, birthdays and private functions in an African garden setting in Harare.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,8 +52,10 @@ const steps = [
 
 function Events() {
   const { business, eventTypes, visitDetails } = useSiteSettings();
+  const venueEventTypes = eventTypes.filter((type) => !type.toLowerCase().includes("off-site catering"));
   const [siteEvents, setSiteEvents] = useState<SiteEventRow[]>([]);
   const [sent, setSent] = useState(false);
+  const [bookingReference, setBookingReference] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -68,26 +70,28 @@ function Events() {
   return (
     <>
       <PageHeader
-        eyebrow="Events & functions"
-        title="Gatherings under the trees — or wherever you're hosting"
-        intro="Birthdays, family gatherings, weddings, roora and business functions — host at Cultures Resort (groups up to 200 guests) or have the team cater at your own venue. Tell us what you have in mind and the team will come back to you directly."
-        image={cateringBuffetLine}
-        imageAlt="A Cultures Resort team member setting up a long line of chafing dishes on a buffet table under a tent, with stacks of plates ready"
+        eyebrow="Events & celebrations"
+        title="A setting for the moments that bring people together"
+        intro="From weddings and roora to birthdays, family gatherings and business functions, Cultures offers a welcoming setting for occasions worth sharing. Tell the team what you have in mind and they will discuss the arrangements with you."
+        image={images.pavilionWide}
+        imageAlt="The garden dining pavilion at Cultures Resort, a setting for shared meals and celebrations"
       />
 
       <section className="bg-clay py-16 text-bone lg:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow text-ochre">Catering, wherever you need it</p>
+            <p className="eyebrow text-ochre">Gather together</p>
             <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3rem)] leading-tight">
-              A family business, wherever the occasion takes us.
+              Your occasion, thoughtfully hosted.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-bone/80 sm:text-lg">
-              Catering is a big part of what this family business does — weddings, roora and
-              traditional ceremonies, birthdays, family functions, and gatherings of every kind. If
-              you'd rather host at your own venue, the team can bring the food and the fire to you.
-              Wherever you're asked, that's where they'll go.
+              From weddings and roora to birthdays, family gatherings and business functions,
+              Cultures offers a welcoming setting for occasions worth sharing. Tell the team what
+              you have in mind and they will discuss the arrangements with you.
             </p>
+            <a href="/catering" className="eyebrow mt-7 inline-flex border-b border-ochre pb-2 text-ochre">
+              Looking for catering at your venue? Explore catering →
+            </a>
           </Reveal>
         </div>
       </section>
@@ -147,12 +151,12 @@ function Events() {
         </div>
       </section>
 
-      <section className="bg-background pb-20 lg:pb-28">
+      <section id="event-enquiry" className="bg-background pb-20 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:px-10">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow rule-ochre text-primary">What we can host</p>
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
-              {eventTypes.map((t) => (
+              {venueEventTypes.map((t) => (
                 <li
                   key={t}
                   className="border-b border-border pb-4 font-display text-lg text-foreground"
@@ -228,6 +232,11 @@ function Events() {
               {sent ? (
                 <div className="mt-8 border-l-2 border-ochre bg-secondary p-6">
                   <p className="eyebrow text-primary">Enquiry received</p>
+                  {bookingReference !== null ? (
+                    <p className="mt-2 text-sm font-medium text-foreground">
+                      Your reference: #{bookingReference}
+                    </p>
+                  ) : null}
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     Thank you — your event enquiry has been saved and the team will confirm with you
                     directly. To reach them sooner, call{" "}
@@ -257,7 +266,10 @@ function Events() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSent(false)}
+                    onClick={() => {
+                      setSent(false);
+                      setBookingReference(null);
+                    }}
                     className="eyebrow mt-6 border border-border px-5 py-3"
                   >
                     Send another enquiry
@@ -278,16 +290,18 @@ function Events() {
                     setError(null);
                     setSubmitting(true);
                     try {
-                      await createBooking({
+                      const result = await createBooking({
                         data: {
-                          eventType: String(data.get("type") ?? eventTypes[0]),
+                          eventType: String(data.get("type") ?? venueEventTypes[0] ?? "Private function"),
                           guestName: name,
                           guestPhone: phone,
                           eventDate: String(data.get("date") ?? "") || undefined,
                           guests: data.get("guests") ? Number(data.get("guests")) : undefined,
+                          requirements: "Venue preference: At Cultures Resort",
                           message: String(data.get("message") ?? "").trim() || undefined,
                         },
                       });
+                      setBookingReference(result.bookingId);
                       setSent(true);
                     } catch (err) {
                       setError(
@@ -309,7 +323,7 @@ function Events() {
                         name="type"
                         className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm rounded-full transition-colors focus:border-primary"
                       >
-                        {eventTypes.map((t) => (
+                        {venueEventTypes.map((t) => (
                           <option key={t}>{t}</option>
                         ))}
                       </select>

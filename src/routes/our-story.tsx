@@ -13,13 +13,13 @@ export const Route = createFileRoute("/our-story")({
       {
         name: "description",
         content:
-          "How Cultures Resort became a traditional African dining and cultural destination in Hillside, Harare — food, craft, garden and hospitality.",
+          "The story of Cultures Resort, an African hospitality destination in Hillside, Harare — bringing people together through dining, celebrations and catering.",
       },
       { property: "og:title", content: "Our Story | Cultures Resort" },
       {
         property: "og:description",
         content:
-          "A traditional African restaurant built around shared food, craft and open air in Harare.",
+          "An African hospitality destination built around food, shared occasions, culture and warm hospitality in Harare.",
       },
     ],
   }),
@@ -33,7 +33,7 @@ function OurStory() {
       <PageHeader
         eyebrow="Our story"
         title="Built around a table, not a trend"
-        intro="Cultures Resort is a traditional African restaurant in Hillside, Harare — a place for food, craft and company."
+        intro="Cultures Resort is an African hospitality destination in Hillside, Harare — bringing people together through dining, celebrations and catering."
         image={images.staffPotOnHead}
         imageAlt="A staff member in traditional dress balancing a clay pot on her head at the resort's entrance"
       />
@@ -62,12 +62,12 @@ function OurStory() {
                 welcomed with a cup of maheu the moment they arrive. Nothing is rushed to the table
                 before it is ready. Around it, carved wood, woven fibre and hand-dyed cloth from
                 across the continent are part of the fabric of the place, not decoration added
-                afterwards.
+                afterwards. The same spirit extends beyond the table: Cultures hosts weddings, roora, birthdays and private functions, and the team also provides catering at customers' own venues.
               </p>
               <p className="border-l-2 border-ochre pl-6 text-foreground">
                 Established in 2018 and still run by the family that founded it, Cultures Resort
-                brings traditional African food, hospitality and culture together in a relaxed
-                outdoor setting in Harare.
+                brings traditional African dining, celebrations and catering together through warm
+                hospitality in Harare.
               </p>
             </div>
           </Reveal>

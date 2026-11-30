@@ -17,6 +17,7 @@ import { LogoIntroOverlay } from "@/components/site/logo-intro-overlay";
 import { VideoTourModal } from "@/components/video-tour-modal";
 import { useSlotImage } from "@/lib/homepage-images";
 import fireGrill from "@/assets/fire-nyama-choma.jpg";
+import cateringBuffetLine from "@/assets/catering-buffet-line.jpg";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
 import fireCookingLoop from "@/assets/video/fire-cooking-loop.mp4";
@@ -34,20 +35,20 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/" }],
     meta: [
-      { title: "Cultures Resort | Traditional African Restaurant in Harare" },
+      { title: "Cultures Resort | African Hospitality, Dining & Events in Harare" },
       {
         name: "description",
         content:
-          "Cultures Resort is a Traditional African Restaurant offering charcoal-grilled meats and stews, served with traditional African delicacies from across Africa. Corner of Chiremba and Southey Road, Hillside, Harare.",
+          "Cultures Resort is an African hospitality destination in Hillside, Harare, bringing people together through traditional dining, weddings, roora, private celebrations and on-site or off-site catering.",
       },
       {
         property: "og:title",
-        content: "Cultures Resort | Traditional African Restaurant in Harare",
+        content: "Cultures Resort | African Hospitality, Dining & Events in Harare",
       },
       {
         property: "og:description",
         content:
-          "Charcoal-grilled meats and stews, served with traditional African delicacies from across Africa. Open daily, 10am – 10pm.",
+          "Discover traditional African dining, celebrations and catering at Cultures Resort in Hillside, Harare. Open daily, 10am – 10pm.",
       },
     ],
   }),
@@ -180,14 +181,14 @@ function Home() {
           </Reveal>
           <Reveal delay={90}>
             <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.6rem,8vw,4.75rem)] leading-[0.95]">
-              More than a meal.
-              <span className="block italic text-ochre">An experience of Africa.</span>
+              More than a place to dine.
+              <span className="block italic text-ochre">A place to gather.</span>
             </h1>
           </Reveal>
           <Reveal delay={180}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-bone/80 sm:text-lg">
-              Traditional African cooking served in an open garden, among carved wood, woven fibre
-              and open flame.
+              From garden dining and traditional African food to weddings, roora, private celebrations
+              and off-site catering, Cultures brings people together through warm hospitality.
             </p>
           </Reveal>
           <Reveal delay={270}>
@@ -216,10 +217,13 @@ function Home() {
                 Take a 1-min tour
               </button>
             </div>
+            <Link to="/events" className="eyebrow mt-5 inline-block text-bone/75 underline decoration-ochre underline-offset-4 transition-colors hover:text-bone">
+              Planning a celebration? Explore events & catering →
+            </Link>
           </Reveal>
           <Reveal delay={340}>
             <ul className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-bone/15 pt-6 text-xs">
-              {["Traditional clay pot dining", "Open air garden", "Live music"].map((stat, i) => (
+              {["Traditional clay pot dining", "Open-air garden", "Events & catering"].map((stat, i) => (
                 <li key={stat} className="flex items-center gap-3">
                   {i > 0 ? (
                     <span className="text-ochre/60" aria-hidden="true">
@@ -285,7 +289,7 @@ function Home() {
                 Come hungry. Stay awhile.
               </p>
               <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
-                A place to eat, relax and spend time together
+                A place to gather, celebrate and share good food
               </h2>
             </Reveal>
             <Reveal delay={120}>
@@ -569,6 +573,51 @@ function Home() {
         </div>
       </section>
 
+      {/* Three ways to experience Cultures: dining, celebrations and catering. */}
+      <section className="bg-secondary py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-10">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow rule-ochre text-primary">Discover Cultures</p>
+            <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
+              Three ways to bring people together.
+            </h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">
+              Come for a meal, gather for a meaningful occasion, or let Cultures bring the food
+              to your venue. However you come together, start here.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <Reveal className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <LazyImg src={foodMainImg} alt="A traditional African meal served at Cultures Resort" className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="p-6">
+                <p className="eyebrow text-primary">01 · Dining</p>
+                <h3 className="mt-3 font-display text-2xl">Gather around the table.</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Explore traditional African dishes, browse the menu and plan your visit.</p>
+                <Link to="/menu" className="eyebrow mt-6 inline-block border-b border-primary pb-2 text-primary">Explore dining →</Link>
+              </div>
+            </Reveal>
+            <Reveal delay={90} className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <LazyImg src={images.pavilionWide} alt="The garden and dining pavilion at Cultures Resort" className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="p-6">
+                <p className="eyebrow text-primary">02 · Events & celebrations</p>
+                <h3 className="mt-3 font-display text-2xl">Make room for the moment.</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Bring family, friends or colleagues together for weddings, roora and private functions.</p>
+                <Link to="/events" className="eyebrow mt-6 inline-block border-b border-primary pb-2 text-primary">Explore events →</Link>
+              </div>
+            </Reveal>
+            <Reveal delay={180} className="group overflow-hidden rounded-2xl border border-border bg-card">
+              <LazyImg src={cateringBuffetLine} alt="A catering buffet prepared by the Cultures Resort team" className="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="p-6">
+                <p className="eyebrow text-primary">03 · Catering</p>
+                <h3 className="mt-3 font-display text-2xl">Bring Cultures to your occasion.</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Arrange catering at Cultures or ask the team to serve your gathering at another venue.</p>
+                <Link to="/catering" className="eyebrow mt-6 inline-block border-b border-primary pb-2 text-primary">Explore catering →</Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* Chef / story */}
       <section className="relative overflow-hidden bg-ink text-bone">
         <LazyImg
@@ -710,19 +759,6 @@ function Home() {
               </Link>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* Catering teaser — brief, links out to the full Events/Catering page */}
-      <section className="border-y border-border bg-background py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center sm:flex-row sm:justify-between sm:text-left lg:px-10">
-          <p className="text-sm leading-relaxed text-muted-foreground sm:max-w-xl">
-            <span className="font-display text-lg text-foreground">Also catering weddings,</span>{" "}
-            roora, birthdays and family functions — at Cultures Resort or wherever you're hosting.
-          </p>
-          <Link to="/events" className="eyebrow shrink-0 border-b border-primary pb-1 text-primary">
-            Enquire about catering →
-          </Link>
         </div>
       </section>
 

@@ -26,7 +26,7 @@ export function SiteFooter() {
         <img
           {...responsiveProps(logoSrc, responsive.logoFull)}
           loading="lazy"
-          alt="Cultures Resort — African Traditional Restaurant"
+          alt="Cultures Resort — African Hospitality Destination"
           width={1254}
           height={1254}
           className="mx-auto h-40 w-40 rounded-3xl object-cover shadow-lift lg:h-48 lg:w-48"

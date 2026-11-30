@@ -132,8 +132,8 @@ function EventsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Events & Functions"
-        description="Function and event enquiries, saved directly from the /events page as guests submit them."
+        title="Events & Catering"
+        description="Event and catering enquiries submitted through the public website, including dates, guest numbers and service requirements."
       />
 
       <SectionCard

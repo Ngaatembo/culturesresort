@@ -403,5 +403,6 @@ export const navLinks = [
   { label: "Experience", to: "/experience" },
   { label: "Gallery", to: "/gallery" },
   { label: "Events", to: "/events" },
+  { label: "Catering", to: "/catering" },
   { label: "Contact", to: "/contact" },
 ] as const;

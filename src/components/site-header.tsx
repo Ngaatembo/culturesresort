@@ -63,7 +63,7 @@ export function SiteHeader() {
               Cultures Resort
             </span>
             <span className="eyebrow mt-1 block truncate text-[0.5rem] opacity-70 sm:text-[0.6rem]">
-              Traditional African Restaurant
+              African Hospitality Destination
             </span>
           </span>
         </Link>

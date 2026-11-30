@@ -53,6 +53,7 @@ function Reservations() {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [submitted, setSubmitted] = useState<Values | null>(null);
+  const [bookingReference, setBookingReference] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -97,6 +98,9 @@ function Reservations() {
               </p>
 
               <dl className="mt-10 grid gap-5 border-y border-border py-8 sm:grid-cols-2">
+                {bookingReference !== null ? (
+                  <Row label="Reference" value={`#${bookingReference}`} />
+                ) : null}
                 <Row label="Name" value={submitted.name} />
                 <Row label="Phone" value={submitted.phone} />
                 <Row label="Date" value={submitted.date} />
@@ -119,7 +123,7 @@ function Reservations() {
                 ) : null}
                 <a
                   href={`${business.whatsappHref}?text=${encodeURIComponent(
-                    `Hello Cultures Resort, I'd like to request a table for ${submitted.guests} on ${submitted.date} at ${submitted.time}. Name: ${submitted.name}.`,
+                    `Hello Cultures Resort, I'd like to follow up on reservation request #${bookingReference ?? "pending"} for ${submitted.guests} on ${submitted.date} at ${submitted.time}. Name: ${submitted.name}.`,
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -130,7 +134,10 @@ function Reservations() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(null)}
+                  onClick={() => {
+                    setSubmitted(null);
+                    setBookingReference(null);
+                  }}
                   className="eyebrow border border-border px-7 py-4"
                 >
                   Change details
@@ -176,7 +183,7 @@ function Reservations() {
                 setSubmitError(null);
                 setSubmitting(true);
                 try {
-                  await createBooking({
+                  const result = await createBooking({
                     data: {
                       eventType: "Table reservation",
                       guestName: values.name,
@@ -187,6 +194,7 @@ function Reservations() {
                       message: values.request || undefined,
                     },
                   });
+                  setBookingReference(result.bookingId);
                   setSubmitted(values);
                 } catch (err) {
                   setSubmitError(
