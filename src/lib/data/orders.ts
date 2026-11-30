@@ -109,13 +109,12 @@ export const placeOrder = createServerFn({ method: "POST" })
           "A selected portion is no longer available. Refresh the menu and try again.",
         );
       }
-      if (!selectedOption && options.length > 1) {
-        throw new Error(
-          "Please choose a portion for each item before placing your order.",
+      if (!selectedOption && options.length > 0) {
+        // Homepage signature-dish cards do not expose portion selectors.
+        // Match the public menu's "From" price by choosing the cheapest portion.
+        selectedOption = options.reduce((cheapest, option) =>
+          option.price_cents < cheapest.price_cents ? option : cheapest,
         );
-      }
-      if (!selectedOption && options.length === 1) {
-        selectedOption = options[0];
       }
 
       const priceCents = selectedOption?.price_cents ?? item.price_cents;
