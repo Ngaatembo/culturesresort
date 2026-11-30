@@ -13,17 +13,17 @@ export const Route = createFileRoute("/events")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/events" }],
     meta: [
-      { title: "Events, Functions & Catering | Cultures Resort, Harare" },
+      { title: "Events & Celebrations | Cultures Resort, Harare" },
       {
         name: "description",
         content:
-          "Birthdays, family gatherings, weddings, roora and functions at Cultures Resort, Hillside, Harare — hosted on the grounds or catered at your own venue.",
+          "Weddings, roora, birthdays and private functions at Cultures Resort in Hillside, Harare. Explore the setting and enquire about hosting your occasion.",
       },
       { property: "og:title", content: "Events, Functions & Catering | Cultures Resort" },
       {
         property: "og:description",
         content:
-          "Group bookings, celebrations and off-site catering in and beyond an African garden setting in Harare.",
+          "Bring people together for weddings, roora, birthdays and private functions in an African garden setting in Harare.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -70,8 +70,8 @@ function Events() {
     <>
       <PageHeader
         eyebrow="Events & functions"
-        title="Gatherings under the trees — or wherever you're hosting"
-        intro="Birthdays, family gatherings, weddings, roora and business functions — host at Cultures Resort (groups up to 200 guests) or have the team cater at your own venue. Tell us what you have in mind and the team will come back to you directly."
+        title="A setting for the moments that bring people together"
+        intro="From weddings and roora to birthdays, family gatherings and business functions, Cultures offers a welcoming setting for occasions worth sharing. Tell the team what you have in mind and they will discuss the arrangements with you."
         image={cateringBuffetLine}
         imageAlt="A Cultures Resort team member setting up a long line of chafing dishes on a buffet table under a tent, with stacks of plates ready"
       />
