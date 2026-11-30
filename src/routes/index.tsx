@@ -17,6 +17,7 @@ import { LogoIntroOverlay } from "@/components/site/logo-intro-overlay";
 import { VideoTourModal } from "@/components/video-tour-modal";
 import { useSlotImage } from "@/lib/homepage-images";
 import fireGrill from "@/assets/fire-nyama-choma.jpg";
+import cateringBuffetLine from "@/assets/catering-buffet-line.jpg";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
 import fireCookingLoop from "@/assets/video/fire-cooking-loop.mp4";
@@ -569,6 +570,44 @@ function Home() {
         </div>
       </section>
 
+      {/* Events & catering — promoted earlier so customers discover these services before leaving the page */}
+      <section className="bg-secondary py-16 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 lg:grid-cols-2 lg:gap-14 lg:px-10">
+          <Reveal className="overflow-hidden rounded-2xl">
+            <LazyImg
+              src={cateringBuffetLine}
+              alt="A Cultures Resort catering buffet prepared for a gathering"
+              className="aspect-[16/11] w-full object-cover"
+            />
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="eyebrow rule-ochre text-primary">Events & catering</p>
+            <h2 className="mt-6 max-w-xl font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
+              Bring people together, wherever you gather.
+            </h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+              Planning a wedding, roora, birthday or business function? Host at Cultures Resort or
+              ask about catering at your own venue. Tell the team what you have in mind and they
+              will discuss the arrangements with you.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="/events#event-enquiry"
+                className="eyebrow rounded-full bg-primary px-7 py-4 text-primary-foreground transition-colors hover:opacity-90"
+              >
+                Enquire about an event
+              </a>
+              <Link
+                to="/events"
+                className="eyebrow rounded-full border border-border px-7 py-4 transition-colors hover:bg-background"
+              >
+                Explore events & catering
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Chef / story */}
       <section className="relative overflow-hidden bg-ink text-bone">
         <LazyImg
@@ -710,19 +749,6 @@ function Home() {
               </Link>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* Catering teaser — brief, links out to the full Events/Catering page */}
-      <section className="border-y border-border bg-background py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center sm:flex-row sm:justify-between sm:text-left lg:px-10">
-          <p className="text-sm leading-relaxed text-muted-foreground sm:max-w-xl">
-            <span className="font-display text-lg text-foreground">Also catering weddings,</span>{" "}
-            roora, birthdays and family functions — at Cultures Resort or wherever you're hosting.
-          </p>
-          <Link to="/events" className="eyebrow shrink-0 border-b border-primary pb-1 text-primary">
-            Enquire about catering →
-          </Link>
         </div>
       </section>
 
