@@ -35,11 +35,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/" }],
     meta: [
-      { title: "Cultures Resort | Traditional African Restaurant in Harare" },
+      { title: "Cultures Resort | African Hospitality, Dining & Events in Harare" },
       {
         name: "description",
         content:
-          "Cultures Resort is a Traditional African Restaurant offering charcoal-grilled meats and stews, served with traditional African delicacies from across Africa. Corner of Chiremba and Southey Road, Hillside, Harare.",
+          "Cultures Resort is an African hospitality destination in Hillside, Harare, bringing people together through traditional dining, weddings, roora, private celebrations and on-site or off-site catering.",
       },
       {
         property: "og:title",
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Charcoal-grilled meats and stews, served with traditional African delicacies from across Africa. Open daily, 10am – 10pm.",
+          "Discover traditional African dining, celebrations and catering at Cultures Resort in Hillside, Harare. Open daily, 10am – 10pm.",
       },
     ],
   }),
@@ -181,13 +181,13 @@ function Home() {
           </Reveal>
           <Reveal delay={90}>
             <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.6rem,8vw,4.75rem)] leading-[0.95]">
-              More than a meal.
-              <span className="block italic text-ochre">An experience of Africa.</span>
+              More than a place to dine.
+              <span className="block italic text-ochre">A place to gather.</span>
             </h1>
           </Reveal>
           <Reveal delay={180}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-bone/80 sm:text-lg">
-              Traditional African cooking served in an open garden, among carved wood, woven fibre
+              Garden dining, carved wood, woven fibre
               and open flame.
             </p>
           </Reveal>
@@ -220,7 +220,7 @@ function Home() {
           </Reveal>
           <Reveal delay={340}>
             <ul className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-bone/15 pt-6 text-xs">
-              {["Traditional clay pot dining", "Open air garden", "Live music"].map((stat, i) => (
+              {["Traditional clay pot dining", "Open air garden", "Events & catering"].map((stat, i) => (
                 <li key={stat} className="flex items-center gap-3">
                   {i > 0 ? (
                     <span className="text-ochre/60" aria-hidden="true">
@@ -286,7 +286,7 @@ function Home() {
                 Come hungry. Stay awhile.
               </p>
               <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
-                A place to eat, relax and spend time together
+                A place to gather, celebrate and share good food
               </h2>
             </Reveal>
             <Reveal delay={120}>
