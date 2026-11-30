@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Reveal } from "@/components/reveal";
 import cateringBuffetLine from "@/assets/catering-buffet-line.jpg";
+import { images } from "@/lib/gallery";
 import { createBooking } from "@/lib/data/bookings";
 import { listPublicEvents, type SiteEventRow } from "@/lib/data/site-events";
 import { useSiteSettings } from "@/lib/site-settings-query";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/events")({
         content:
           "Weddings, roora, birthdays and private functions at Cultures Resort in Hillside, Harare. Explore the setting and enquire about hosting your occasion.",
       },
-      { property: "og:title", content: "Events, Functions & Catering | Cultures Resort" },
+      { property: "og:title", content: "Events & Celebrations | Cultures Resort" },
       {
         property: "og:description",
         content:
@@ -72,8 +73,8 @@ function Events() {
         eyebrow="Events & celebrations"
         title="A setting for the moments that bring people together"
         intro="From weddings and roora to birthdays, family gatherings and business functions, Cultures offers a welcoming setting for occasions worth sharing. Tell the team what you have in mind and they will discuss the arrangements with you."
-        image={cateringBuffetLine}
-        imageAlt="A Cultures Resort team member setting up a long line of chafing dishes on a buffet table under a tent, with stacks of plates ready"
+        image={images.pavilionWide}
+        imageAlt="The garden dining pavilion at Cultures Resort, a setting for shared meals and celebrations"
       />
 
       <section className="bg-clay py-16 text-bone lg:py-24">
