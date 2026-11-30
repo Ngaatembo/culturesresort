@@ -17,13 +17,6 @@ export type OrderLine = {
   qty: number;
 };
 
-/** "$4.50" -> 450. Placeholder prices like "On request" become 0. */
-function priceToCents(price: string): number {
-  const match = price.match(/[\d.]+/);
-  if (!match) return 0;
-  return Math.round(parseFloat(match[0]) * 100);
-}
-
 type PlaceOrderResult = { orderId: number; totalCents: number };
 
 type OrderContextValue = {
