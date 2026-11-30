@@ -153,6 +153,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Cultures Resort",
           servesCuisine: "Traditional African",
           description: "An African hospitality destination bringing people together through traditional dining, celebrations and catering in Hillside, Harare.",
+          makesOffer: [
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Event hosting and celebrations" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "On-site and off-site catering" } },
+          ],
           url: "https://culturesresort.co.zw/",
           image: "https://culturesresort.co.zw/assets/entrance-banana-leaves-CTmydJxm.jpg",
           telephone: "+263772951308",
