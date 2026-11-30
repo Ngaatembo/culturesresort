@@ -69,7 +69,7 @@ function Events() {
   return (
     <>
       <PageHeader
-        eyebrow="Events & functions"
+        eyebrow="Events & celebrations"
         title="A setting for the moments that bring people together"
         intro="From weddings and roora to birthdays, family gatherings and business functions, Cultures offers a welcoming setting for occasions worth sharing. Tell the team what you have in mind and they will discuss the arrangements with you."
         image={cateringBuffetLine}
@@ -79,16 +79,18 @@ function Events() {
       <section className="bg-clay py-16 text-bone lg:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow text-ochre">Catering, wherever you need it</p>
+            <p className="eyebrow text-ochre">Gather together</p>
             <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3rem)] leading-tight">
-              A family business, wherever the occasion takes us.
+              Your occasion, thoughtfully hosted.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-bone/80 sm:text-lg">
-              Catering is a big part of what this family business does — weddings, roora and
-              traditional ceremonies, birthdays, family functions, and gatherings of every kind. If
-              you'd rather host at your own venue, the team can bring the food and the fire to you.
-              Wherever you're asked, that's where they'll go.
+              From weddings and roora to birthdays, family gatherings and business functions,
+              Cultures offers a welcoming setting for occasions worth sharing. Tell the team what
+              you have in mind and they will discuss the arrangements with you.
             </p>
+            <a href="/catering" className="eyebrow mt-7 inline-flex border-b border-ochre pb-2 text-ochre">
+              Looking for catering at your venue? Explore catering →
+            </a>
           </Reveal>
         </div>
       </section>
