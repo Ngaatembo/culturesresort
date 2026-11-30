@@ -52,6 +52,7 @@ const steps = [
 
 function Events() {
   const { business, eventTypes, visitDetails } = useSiteSettings();
+  const venueEventTypes = eventTypes.filter((type) => !type.toLowerCase().includes("off-site catering"));
   const [siteEvents, setSiteEvents] = useState<SiteEventRow[]>([]);
   const [sent, setSent] = useState(false);
   const [bookingReference, setBookingReference] = useState<number | null>(null);
@@ -155,7 +156,7 @@ function Events() {
           <Reveal className="lg:col-span-5">
             <p className="eyebrow rule-ochre text-primary">What we can host</p>
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
-              {eventTypes.map((t) => (
+              {venueEventTypes.map((t) => (
                 <li
                   key={t}
                   className="border-b border-border pb-4 font-display text-lg text-foreground"
@@ -291,12 +292,12 @@ function Events() {
                     try {
                       const result = await createBooking({
                         data: {
-                          eventType: String(data.get("type") ?? eventTypes[0]),
+                          eventType: String(data.get("type") ?? venueEventTypes[0] ?? "Private function"),
                           guestName: name,
                           guestPhone: phone,
                           eventDate: String(data.get("date") ?? "") || undefined,
                           guests: data.get("guests") ? Number(data.get("guests")) : undefined,
-                          requirements: `Venue preference: ${String(data.get("venue") ?? "Not sure yet")}`,
+                          requirements: "Venue preference: At Cultures Resort",
                           message: String(data.get("message") ?? "").trim() || undefined,
                         },
                       });
@@ -322,7 +323,7 @@ function Events() {
                         name="type"
                         className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm rounded-full transition-colors focus:border-primary"
                       >
-                        {eventTypes.map((t) => (
+                        {venueEventTypes.map((t) => (
                           <option key={t}>{t}</option>
                         ))}
                       </select>
@@ -330,19 +331,6 @@ function Events() {
                     <Field label="Approx. guests" name="guests" type="number" min={1} max={500} />
                   </div>
                   <Field label="Preferred date" name="date" type="date" />
-
-                  <label className="block">
-                    <span className="eyebrow text-muted-foreground">Where would you like to host?</span>
-                    <select
-                      name="venue"
-                      defaultValue="Not sure yet"
-                      className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm rounded-full transition-colors focus:border-primary"
-                    >
-                      <option>At Cultures Resort</option>
-                      <option>At my venue (off-site catering)</option>
-                      <option>Not sure yet</option>
-                    </select>
-                  </label>
 
                   <label className="block">
                     <span className="eyebrow text-muted-foreground">
