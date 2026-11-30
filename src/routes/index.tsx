@@ -187,8 +187,8 @@ function Home() {
           </Reveal>
           <Reveal delay={180}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-bone/80 sm:text-lg">
-              Garden dining, carved wood, woven fibre
-              and open flame.
+              From garden dining and traditional African food to weddings, roora, private celebrations
+              and off-site catering, Cultures brings people together through warm hospitality.
             </p>
           </Reveal>
           <Reveal delay={270}>
