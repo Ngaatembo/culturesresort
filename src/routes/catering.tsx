@@ -104,6 +104,15 @@ function Catering() {
               <a href={"mailto:" + business.email} className="block text-primary underline underline-offset-4">
                 {business.email}
               </a>
+              <a
+                href={business.whatsappHref + "?text=" + encodeURIComponent("Hello Cultures Resort, I would like to enquire about catering. Occasion: ")}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-primary underline underline-offset-4"
+              >
+                <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
+                Enquire on WhatsApp
+              </a>
             </div>
           </Reveal>
 
