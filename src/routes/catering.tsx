@@ -156,7 +156,7 @@ function Catering() {
                     const guests = guestsValue ? Number(guestsValue) : undefined;
                     const message = String(form.get("message") ?? "").trim();
 
-                    if (name.length < 2 || phone.replaceAll(" ", "").replaceAll("+", "").replaceAll("-", "").length < 8) {
+                    if (name.length < 2 || phone.replace(/[^0-9]/g, "").length < 8) {
                       setError("Please enter your name and a phone number the team can reach.");
                       return;
                     }
