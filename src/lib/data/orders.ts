@@ -73,7 +73,10 @@ export const placeOrder = createServerFn({ method: "POST" })
       .bind(...menuItemIds)
       .all<{ id: number; name: string; price_cents: number; available: number }>();
 
-    const itemById = new Map(menuItems.map((item) => [item.id, item]));
+    const itemById = new Map<number, (typeof menuItems)[number]>();
+    for (const item of menuItems) {
+      itemById.set(item.id, item);
+    }
     if (itemById.size !== menuItemIds.length) {
       throw new Error(
         "One or more items are no longer available. Refresh the menu and try again.",
