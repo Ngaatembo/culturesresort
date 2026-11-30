@@ -13,13 +13,13 @@ export const Route = createFileRoute("/our-story")({
       {
         name: "description",
         content:
-          "How Cultures Resort became a traditional African dining and cultural destination in Hillside, Harare — food, craft, garden and hospitality.",
+          "The story of Cultures Resort, an African hospitality destination in Hillside, Harare — bringing people together through dining, celebrations and catering.",
       },
       { property: "og:title", content: "Our Story | Cultures Resort" },
       {
         property: "og:description",
         content:
-          "A traditional African restaurant built around shared food, craft and open air in Harare.",
+          "An African hospitality destination built around food, shared occasions, culture and warm hospitality in Harare.",
       },
     ],
   }),
