@@ -6,10 +6,11 @@ import { notifyAdminsOfNewOrder } from "./push";
 
 export type OrderStatus = "pending" | "preparing" | "completed" | "cancelled";
 
+/** The client only says *what* and *how many*; names and prices are read from
+ * the menu tables on the server so totals can't be altered from the browser. */
 export type PlaceOrderLine = {
-  menuItemId?: number;
-  name: string;
-  priceCents: number;
+  menuItemId: number;
+  optionId?: number | undefined;
   qty: number;
 };
 
@@ -39,21 +40,61 @@ export const placeOrder = createServerFn({ method: "POST" })
       lines.length > 40 ||
       lines.some(
         (l) =>
-          typeof l.name !== "string" ||
-          l.name.length > 200 ||
+          !Number.isInteger(l.menuItemId) ||
+          l.menuItemId < 1 ||
+          (l.optionId !== undefined && (!Number.isInteger(l.optionId) || l.optionId < 1)) ||
           !Number.isInteger(l.qty) ||
           l.qty < 1 ||
-          l.qty > 50 ||
-          !Number.isInteger(l.priceCents) ||
-          l.priceCents < 0 ||
-          l.priceCents > 1_000_000,
+          l.qty > 50,
       )
     ) {
       throw new Error("Your order has details that are too long or out of range.");
     }
 
     const db = getDb();
-    const totalCents = lines.reduce((sum, l) => sum + l.priceCents * l.qty, 0);
+
+    // Resolve every line against the live menu. Unknown or unavailable items
+    // are rejected rather than priced from anything the browser sent.
+    const pricedLines: { menuItemId: number; name: string; priceCents: number; qty: number }[] = [];
+    for (const line of lines) {
+      const item = await db
+        .prepare("SELECT id, name, price_cents FROM menu_items WHERE id = ? AND available = 1")
+        .bind(line.menuItemId)
+        .first<{ id: number; name: string; price_cents: number }>();
+      if (!item) {
+        throw new Error(
+          "One of the dishes in your order is no longer available. Please refresh the menu and try again.",
+        );
+      }
+      const options = (
+        await db
+          .prepare(
+            "SELECT id, label, price_cents FROM menu_item_options WHERE menu_item_id = ? ORDER BY sort_order, id",
+          )
+          .bind(item.id)
+          .all<{ id: number; label: string; price_cents: number }>()
+      ).results;
+      let name = item.name;
+      let priceCents = item.price_cents;
+      if (options.length) {
+        // A dish with portions: use the chosen portion, or — when added from a
+        // "From …" price with no portion picked — the cheapest one, as shown.
+        const chosen =
+          line.optionId !== undefined
+            ? options.find((o) => o.id === line.optionId)
+            : options.reduce((min, o) => (o.price_cents < min.price_cents ? o : min));
+        if (!chosen) {
+          throw new Error(
+            "One of the portions in your order is no longer available. Please refresh the menu and try again.",
+          );
+        }
+        name = `${item.name} (${chosen.label})`;
+        priceCents = chosen.price_cents;
+      }
+      pricedLines.push({ menuItemId: item.id, name, priceCents, qty: line.qty });
+    }
+
+    const totalCents = pricedLines.reduce((sum, l) => sum + l.priceCents * l.qty, 0);
 
     const orderResult = await db
       .prepare(
@@ -65,12 +106,12 @@ export const placeOrder = createServerFn({ method: "POST" })
     const orderId = orderResult.meta.last_row_id;
     if (!orderId) throw new Error("Could not create the order.");
 
-    for (const line of lines) {
+    for (const line of pricedLines) {
       await db
         .prepare(
           "INSERT INTO order_items (order_id, menu_item_id, name, price_cents, qty) VALUES (?, ?, ?, ?, ?)",
         )
-        .bind(orderId, line.menuItemId ?? null, line.name, line.priceCents, line.qty)
+        .bind(orderId, line.menuItemId, line.name, line.priceCents, line.qty)
         .run();
     }
 
@@ -84,7 +125,9 @@ export const placeOrder = createServerFn({ method: "POST" })
       [
         `${customerName} (${customerPhone})`,
         "",
-        ...lines.map((l) => `${l.qty} x ${l.name} — $${((l.priceCents * l.qty) / 100).toFixed(2)}`),
+        ...pricedLines.map(
+          (l) => `${l.qty} x ${l.name} — $${((l.priceCents * l.qty) / 100).toFixed(2)}`,
+        ),
         "",
         `Total: $${(totalCents / 100).toFixed(2)}`,
         notes ? `Notes: ${notes}` : null,

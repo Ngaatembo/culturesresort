@@ -17,6 +17,8 @@ import { LogoIntroOverlay } from "@/components/site/logo-intro-overlay";
 import { VideoTourModal } from "@/components/video-tour-modal";
 import { useSlotImage } from "@/lib/homepage-images";
 import fireGrill from "@/assets/fire-nyama-choma.jpg";
+import thatchedHall800 from "@/assets/optimized/interior-thatched-hall-800w.webp";
+import cateringBuffet800 from "@/assets/optimized/catering-buffet-line-800w.webp";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
 import fireCookingLoop from "@/assets/video/fire-cooking-loop.mp4";
@@ -53,6 +55,45 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
+const pillars: {
+  eyebrow: string;
+  title: string;
+  body: string;
+  image: { src: string; srcSet?: string; sizes?: string; width: number; height: number };
+  primary: { label: string; to: "/reservations" | "/events" | "/menu"; hash?: string };
+  secondary: { label: string; to: "/reservations" | "/events" | "/menu"; hash?: string };
+}[] = [
+  {
+    eyebrow: "Dining",
+    title: "A table in the garden",
+    body: "Traditional African dishes, fire-grilled meats and clay pot cooking, served under the trees.",
+    image: {
+      ...responsiveProps(images.feastPlatterMixed, responsive.feast),
+      sizes: "(min-width: 768px) 33vw, 100vw",
+      width: 1080,
+      height: 810,
+    },
+    primary: { label: "Reserve a table", to: "/reservations" },
+    secondary: { label: "See the menu", to: "/menu" },
+  },
+  {
+    eyebrow: "Events & celebrations",
+    title: "Gatherings worth remembering",
+    body: "Birthdays, family gatherings, weddings, roora and business functions — hosted at Cultures Resort for groups up to 200 guests.",
+    image: { src: thatchedHall800, width: 800, height: 1067 },
+    primary: { label: "Plan an event", to: "/events", hash: "enquiry" },
+    secondary: { label: "How it works", to: "/events", hash: "planning" },
+  },
+  {
+    eyebrow: "Catering",
+    title: "On-site and off-site catering",
+    body: "Weddings, roora, birthdays and family functions — catered at Cultures Resort or wherever you're hosting.",
+    image: { src: cateringBuffet800, width: 800, height: 1067 },
+    primary: { label: "Enquire about catering", to: "/events", hash: "catering" },
+    secondary: { label: "Send an enquiry", to: "/events", hash: "enquiry" },
+  },
+];
 
 function Home() {
   const { business } = useSiteSettings();
@@ -176,18 +217,18 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/35" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 text-bone lg:px-10 lg:pb-24">
           <Reveal>
-            <p className="eyebrow text-ochre">Hillside · Harare · Zimbabwe</p>
+            <p className="eyebrow text-ochre">African hospitality destination · Hillside, Harare</p>
           </Reveal>
           <Reveal delay={90}>
             <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.6rem,8vw,4.75rem)] leading-[0.95]">
-              More than a meal.
-              <span className="block italic text-ochre">An experience of Africa.</span>
+              More than a place to dine.
+              <span className="block italic text-ochre">A place to gather.</span>
             </h1>
           </Reveal>
           <Reveal delay={180}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-bone/80 sm:text-lg">
               Traditional African cooking served in an open garden, among carved wood, woven fibre
-              and open flame.
+              and open flame — for a meal, a celebration, or catering wherever you're hosting.
             </p>
           </Reveal>
           <Reveal delay={270}>
@@ -202,8 +243,15 @@ function Home() {
                 </span>
               </Link>
               <Link
-                to="/menu"
+                to="/events"
+                hash="enquiry"
                 className="eyebrow border border-bone/40 px-8 py-5 text-center transition-all duration-300 [transition-timing-function:var(--ease-premium)] hover:-translate-y-0.5 hover:bg-bone/10"
+              >
+                Plan an event or catering
+              </Link>
+              <Link
+                to="/menu"
+                className="eyebrow flex items-center justify-center px-8 py-5 text-center text-bone/75 underline decoration-ochre/60 underline-offset-8 transition-colors hover:text-bone"
               >
                 Explore the menu
               </Link>
@@ -233,13 +281,71 @@ function Home() {
           </Reveal>
         </div>
         <a
-          href="#story"
+          href="#gather"
           className="eyebrow absolute inset-x-0 bottom-6 z-10 hidden flex-col items-center gap-2 text-bone/70 transition-colors hover:text-bone sm:flex"
           aria-label="Scroll to explore"
         >
           Scroll to explore
           <span className="h-8 w-px animate-pulse bg-bone/50" aria-hidden="true" />
         </a>
+      </section>
+
+      {/* Three ways to gather — the three commercial pillars, each with a clear next step */}
+      <section id="gather" className="bg-background pb-4 pt-16 lg:pt-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-10">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow rule-ochre text-primary">Three ways to gather</p>
+            <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
+              Dine with us, celebrate with us, or let us bring the table to you.
+            </h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-14 lg:gap-8">
+            {pillars.map((p, i) => (
+              <Reveal as="li" key={p.title} delay={i * 90}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                  <Link
+                    to={p.primary.to}
+                    {...(p.primary.hash ? { hash: p.primary.hash } : {})}
+                    className="relative block overflow-hidden"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <LazyImg
+                      {...p.image}
+                      alt=""
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-premium)] group-hover:scale-[1.04]"
+                    />
+                    <span className="eyebrow absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1.5 text-bone backdrop-blur">
+                      {p.eyebrow}
+                    </span>
+                  </Link>
+                  <div className="flex flex-1 flex-col p-6 lg:p-7">
+                    <h3 className="font-display text-2xl leading-snug">{p.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {p.body}
+                    </p>
+                    <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                      <Link
+                        to={p.primary.to}
+                        {...(p.primary.hash ? { hash: p.primary.hash } : {})}
+                        className="eyebrow rounded-full bg-primary px-6 py-3.5 text-center text-primary-foreground transition-colors hover:bg-ember"
+                      >
+                        {p.primary.label}
+                      </Link>
+                      <Link
+                        to={p.secondary.to}
+                        {...(p.secondary.hash ? { hash: p.secondary.hash } : {})}
+                        className="eyebrow py-2 text-center text-primary underline decoration-primary/40 underline-offset-8"
+                      >
+                        {p.secondary.label}
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Intro */}
@@ -710,19 +816,6 @@ function Home() {
               </Link>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* Catering teaser — brief, links out to the full Events/Catering page */}
-      <section className="border-y border-border bg-background py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center sm:flex-row sm:justify-between sm:text-left lg:px-10">
-          <p className="text-sm leading-relaxed text-muted-foreground sm:max-w-xl">
-            <span className="font-display text-lg text-foreground">Also catering weddings,</span>{" "}
-            roora, birthdays and family functions — at Cultures Resort or wherever you're hosting.
-          </p>
-          <Link to="/events" className="eyebrow shrink-0 border-b border-primary pb-1 text-primary">
-            Enquire about catering →
-          </Link>
         </div>
       </section>
 
