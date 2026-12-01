@@ -23,6 +23,8 @@ import potjiePots from "@/assets/potjie-pots-table.webp";
 import grillStaffTurning from "@/assets/grill-staff-turning-meat-800w.webp";
 import { LayeredPhotos } from "@/components/gallery-stories";
 import { LocationMap } from "@/components/location-map";
+import kuduDay from "@/assets/optimized/kudu-statue-garden-1200w.webp";
+import leopardNight from "@/assets/optimized/night-leopard-statue-800w.webp";
 import { MAPS_DIRECTIONS_URL } from "@/lib/site-data";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
@@ -293,6 +295,56 @@ function Home() {
           Scroll to explore
           <span className="h-8 w-px animate-pulse bg-bone/50" aria-hidden="true" />
         </a>
+      </section>
+
+      {/* Step inside — the gallery, right after the hero so nobody misses it */}
+      <section className="relative overflow-hidden bg-ink py-16 text-bone lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-10">
+          <Reveal className="lg:col-span-7">
+            <LayeredPhotos
+              main={{
+                src: kuduDay,
+                alt: "A carved kudu statue on the lawn at Cultures Resort, with thatched buildings and umbrellas behind on a sunny day",
+                width: 1200,
+                height: 900,
+              }}
+              inset={{
+                src: leopardNight,
+                alt: "A painted leopard sculpture beside the garden tables at night, under umbrellas and lights",
+                width: 800,
+                height: 599,
+              }}
+              dark
+              mainAspect="aspect-[4/3] sm:aspect-[16/10]"
+            />
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-5">
+            <p className="eyebrow rule-ochre text-ochre">Step inside</p>
+            <h2 className="mt-6 font-display text-[clamp(2.3rem,4.6vw,3.8rem)] leading-[1.02]">
+              See it before
+              <em className="block text-ochre">you arrive.</em>
+            </h2>
+            <p className="mt-6 max-w-md leading-relaxed text-bone/75">
+              The garden by day and by lamplight, the fire, the plates and the people — a look
+              around Cultures, as it really is.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <Link
+                to="/gallery"
+                className="eyebrow bg-ochre px-8 py-4 text-center text-ink transition-colors hover:bg-bone"
+              >
+                Step inside →
+              </Link>
+              <Link
+                to="/gallery"
+                hash="all-photos"
+                className="eyebrow text-center text-bone/80 underline decoration-ochre/60 underline-offset-8 hover:text-bone"
+              >
+                Browse every photo
+              </Link>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* Three ways to gather — the three commercial pillars, each with a clear next step */}

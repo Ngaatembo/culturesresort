@@ -399,10 +399,10 @@ export const galleryCaptions = [
 
 export const navLinks = [
   { label: "Home", to: "/" },
-  { label: "Our Story", to: "/our-story" },
-  { label: "Menu", to: "/menu" },
-  { label: "Experience", to: "/experience" },
   { label: "Step Inside", to: "/gallery" },
+  { label: "Menu", to: "/menu" },
+  { label: "Our Story", to: "/our-story" },
+  { label: "Experience", to: "/experience" },
   { label: "Events & Catering", to: "/events" },
   { label: "Contact", to: "/contact" },
 ] as const;

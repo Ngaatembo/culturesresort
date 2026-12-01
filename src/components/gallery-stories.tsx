@@ -1,7 +1,7 @@
 import { LazyImg } from "@/components/lazy-img";
 import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
-import kuduDay from "@/assets/optimized/kudu-statue-garden-1200w.webp";
+import lionKuduDay from "@/assets/optimized/seating-lion-kudu-810w.webp";
 import leopardNight from "@/assets/optimized/night-leopard-statue-800w.webp";
 import welcomePot from "@/assets/optimized/staff-pot-on-head-900w.webp";
 import craftShop from "@/assets/optimized/craft-shop-picnic-tables-800w.webp";
@@ -75,12 +75,12 @@ const stories: {
     eyebrow: "From day into night",
     title: "The same garden,",
     em: "two different moods.",
-    body: "Sunlight on the lawn and the carved kudu by day; lamplight, umbrellas and the leopard watching over the tables after dark.",
+    body: "Sunlight over the tables, the lion and the kudu by day; lamplight, umbrellas and the leopard watching over the tables after dark.",
     main: {
-      src: kuduDay,
-      alt: "A carved kudu statue on the lawn at Cultures Resort, with thatched buildings and umbrellas behind on a sunny day",
-      width: 1200,
-      height: 900,
+      src: lionKuduDay,
+      alt: "A picnic table under an umbrella beside the lion and kudu sculptures, with the thatched pavilion behind",
+      width: 810,
+      height: 1080,
     },
     inset: {
       src: leopardNight,
@@ -89,6 +89,7 @@ const stories: {
       height: 599,
     },
     dark: true,
+    mainAspect: "aspect-[4/5]",
   },
   {
     eyebrow: "Welcome & craft",
