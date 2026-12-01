@@ -867,7 +867,7 @@ function Home() {
                 to="/gallery"
                 className="eyebrow mt-9 inline-block border border-bone/40 px-7 py-4 transition-colors hover:bg-bone/10"
               >
-                See the gallery
+                Step inside Cultures
               </Link>
             </Reveal>
           </div>

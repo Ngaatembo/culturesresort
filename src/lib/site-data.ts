@@ -402,7 +402,7 @@ export const navLinks = [
   { label: "Our Story", to: "/our-story" },
   { label: "Menu", to: "/menu" },
   { label: "Experience", to: "/experience" },
-  { label: "Gallery", to: "/gallery" },
+  { label: "Step Inside", to: "/gallery" },
   { label: "Events & Catering", to: "/events" },
   { label: "Contact", to: "/contact" },
 ] as const;

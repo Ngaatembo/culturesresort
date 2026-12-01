@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { GalleryStories } from "@/components/gallery-stories";
 import { VisitStory } from "@/components/visit-story";
 import { CategoryGallery } from "@/components/gallery-layouts";
-import { layoutForCategory } from "@/lib/gallery-layout";
+import { ctaForCategory, layoutForCategory } from "@/lib/gallery-layout";
 import { Reveal } from "@/components/reveal";
 import { Lightbox } from "@/components/lightbox";
 import { gallery as bundledGallery, images, type GalleryEntry } from "@/lib/gallery";
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/gallery")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/gallery" }],
     meta: [
-      { title: "Gallery | Cultures Resort, Hillside Harare" },
+      { title: "Inside Cultures — Photo Gallery | Cultures Resort, Hillside Harare" },
       {
         name: "description",
         content:
@@ -163,9 +163,9 @@ function Gallery() {
   return (
     <>
       <PageHeader
-        eyebrow="Gallery"
-        title="The garden, the plates, the evening"
-        intro="The garden, the grounds, the plates and the people — as they really are."
+        eyebrow="Inside Cultures"
+        title="Step inside before you arrive"
+        intro="The garden, the fire, the plates and the people — as they really are. Have a look around, then come and find your table."
         image={craftImg}
         imageAlt="Carved mask, woven basket and clay pot"
       />
@@ -202,6 +202,35 @@ function Gallery() {
                   photos={section.photos}
                   onOpen={(img) => setIndex(gallery.indexOf(img))}
                 />
+                {(() => {
+                  const cta = ctaForCategory[section.category];
+                  if (!cta) return null;
+                  return (
+                    <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="font-display text-xl italic leading-snug text-foreground sm:text-2xl">
+                        {cta.line}
+                      </p>
+                      <div className="flex shrink-0 flex-wrap items-center gap-4">
+                        <Link
+                          to={cta.to}
+                          {...(cta.hash ? { hash: cta.hash } : {})}
+                          className="eyebrow bg-primary px-6 py-3.5 text-primary-foreground transition-colors hover:bg-ember"
+                        >
+                          {cta.label} →
+                        </Link>
+                        {cta.secondary ? (
+                          <Link
+                            to={cta.secondary.to}
+                            {...(cta.secondary.hash ? { hash: cta.secondary.hash } : {})}
+                            className="eyebrow text-primary underline decoration-primary/40 underline-offset-8"
+                          >
+                            {cta.secondary.label}
+                          </Link>
+                        ) : null}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             ))}
           </div>
