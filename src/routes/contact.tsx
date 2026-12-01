@@ -14,7 +14,9 @@ import { useSiteSettings } from "@/lib/site-settings-query";
  * existing directions link uses). No API key is needed for these URLs. */
 const CULTURES_PLACE_ID = "ChIJMTkSNeOlMRkRoK7kK4kZYbE";
 const MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=Cultures+Resort+Traditional+African+Restaurant,+Corner+Chiremba+Road+%26+Southey+Road,+Hillside,+Harare,+Zimbabwe&z=16&output=embed";
+  "https://www.google.com/maps?q=Cultures+Resort+Traditional+African+Restaurant,+Cnr+Chiremba+and+Southey+Rd,+Harare,+Zimbabwe&z=16&output=embed";
+/** The owner's Google Business Profile link (shared by the owner). */
+const MAPS_PROFILE_URL = "https://maps.app.goo.gl/CbSrSjdCuHcEEkoKA";
 const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Cultures+Resort%2C+Hillside%2C+Harare&destination_place_id=${CULTURES_PLACE_ID}`;
 
 export const Route = createFileRoute("/contact")({
@@ -73,7 +75,7 @@ function Contact() {
                 Get directions
               </a>
               <a
-                href={business.mapsHref}
+                href={MAPS_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="eyebrow border border-border px-7 py-4 text-center transition-colors hover:bg-secondary"
@@ -96,7 +98,7 @@ function Contact() {
             <p className="mt-3 text-xs text-muted-foreground">
               Map not loading?{" "}
               <a
-                href={business.mapsHref}
+                href={MAPS_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline underline-offset-2"

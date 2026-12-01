@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { GalleryEntry } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
@@ -115,6 +115,113 @@ function Filmstrip({
   );
 }
 
+/**
+ * Food as a magazine: one spread at a time (a full-page photo beside two
+ * smaller ones), turned with visible controls, swipe or arrow keys. The page
+ * swings in from the spine; reduced-motion visitors get an instant change.
+ */
+function Magazine({ photos, onOpen }: { photos: GalleryEntry[]; onOpen: Open }) {
+  const spreads: GalleryEntry[][] = [];
+  for (let i = 0; i < photos.length; i += 3) spreads.push(photos.slice(i, i + 3));
+  const [page, setPage] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const touchX = useRef<number | null>(null);
+  const turn = (d: 1 | -1) => {
+    setDir(d);
+    setPage((p) => (p + d + spreads.length) % spreads.length);
+  };
+  const spread = spreads[page] ?? [];
+  const [lead, ...side] = spread;
+  if (!lead) return null;
+  const many = spreads.length > 1;
+  return (
+    <div
+      className="[perspective:2200px]"
+      onKeyDown={(e) => {
+        if (!many) return;
+        if (e.key === "ArrowRight") turn(1);
+        if (e.key === "ArrowLeft") turn(-1);
+      }}
+      onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}
+      onTouchEnd={(e) => {
+        const start = touchX.current;
+        const end = e.changedTouches[0]?.clientX;
+        touchX.current = null;
+        if (!many || start == null || end == null || Math.abs(end - start) < 50) return;
+        turn(end < start ? 1 : -1);
+      }}
+    >
+      <div
+        key={page}
+        className={cn(
+          "magazine-spread relative grid gap-3 rounded-[var(--radius-frame)] border border-border bg-card p-3 shadow-[0_30px_60px_-30px_rgba(43,33,26,0.45)] sm:p-4 lg:grid-cols-2 lg:gap-0 lg:p-5",
+          dir > 0 ? "magazine-turn-next" : "magazine-turn-prev",
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-5 left-1/2 hidden w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-ink/15 to-transparent lg:block"
+        />
+        <div className="lg:pr-3">
+          <Photo
+            img={lead}
+            onOpen={onOpen}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            className="aspect-[4/5] lg:aspect-[4/5]"
+          />
+        </div>
+        <div className="flex flex-col gap-3 lg:pl-3">
+          <p className="eyebrow hidden items-center justify-between text-muted-foreground lg:flex">
+            <span>From the Cultures table</span>
+            <span>No. {String(page + 1).padStart(2, "0")}</span>
+          </p>
+          {side.length ? (
+            side.map((img, i) => (
+              <Photo
+                key={`${img.caption}-${i}`}
+                img={img}
+                onOpen={onOpen}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className={cn(
+                  "aspect-[16/11] lg:aspect-auto lg:flex-1",
+                  side.length === 1 && "lg:flex-1",
+                )}
+              />
+            ))
+          ) : (
+            <p className="m-auto max-w-xs text-center font-display text-2xl italic text-muted-foreground">
+              Traditional plates, cooked without hurry.
+            </p>
+          )}
+        </div>
+      </div>
+      {many ? (
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => turn(-1)}
+            className="eyebrow inline-flex items-center gap-2 border border-border px-5 py-3 transition-colors hover:bg-secondary"
+            aria-label="Previous page"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Prev
+          </button>
+          <span className="eyebrow text-muted-foreground" aria-live="polite">
+            Page {page + 1} of {spreads.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => turn(1)}
+            className="eyebrow inline-flex items-center gap-2 border border-border px-5 py-3 transition-colors hover:bg-secondary"
+            aria-label="Next page"
+          >
+            Next <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function CategoryGallery({
   layout,
   photos,
@@ -127,10 +234,11 @@ export function CategoryGallery({
   dark?: boolean;
 }) {
   if (!photos.length) return null;
+  if (layout === "magazine") return <Magazine photos={photos} onOpen={onOpen} />;
   const [first, ...rest] = photos as [GalleryEntry, ...GalleryEntry[]];
 
   // Too few photos for a sequence: show them large instead of a lone small card.
-  if (layout === "filmstrip" && photos.length <= 2) layout = "panorama";
+  if (layout === "filmstrip" && photos.length <= 2) layout = photos.length === 2 ? "anchor" : "panorama";
   if (layout === "filmstrip") return <Filmstrip photos={photos} onOpen={onOpen} dark={!!dark} />;
 
   if (layout === "panorama") {

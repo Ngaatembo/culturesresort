@@ -409,3 +409,39 @@
     display: none !important;
   }
 }
+
+/* Gallery "magazine": each new spread swings in from the spine like a turned page. */
+@keyframes magazine-turn-next {
+  from {
+    transform: rotateY(-38deg) translateX(4%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes magazine-turn-prev {
+  from {
+    transform: rotateY(38deg) translateX(-4%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.magazine-turn-next {
+  transform-origin: left center;
+  animation: magazine-turn-next 900ms var(--ease-premium) both;
+}
+.magazine-turn-prev {
+  transform-origin: right center;
+  animation: magazine-turn-prev 900ms var(--ease-premium) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .magazine-turn-next,
+  .magazine-turn-prev {
+    animation: none;
+  }
+}

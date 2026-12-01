@@ -14,6 +14,7 @@ import staffWelcome from "@/assets/staff-welcome.jpg";
 import gardenLion from "@/assets/garden-lion.jpg";
 import picnicTables from "@/assets/picnic-tables.jpg";
 import nightLeopardStatue from "@/assets/night-leopard-statue.jpg";
+import nightWalkwayBridge from "@/assets/night-walkway-bridge.webp";
 import playArea from "@/assets/play-area.jpg";
 import goatChopsPlate from "@/assets/goat-chops-plate.jpg";
 import entranceNyamaChoma from "@/assets/entrance-nyama-choma.jpg";
@@ -362,6 +363,12 @@ export const gallery: GalleryEntry[] = [
     src: nightLeopardStatue,
     alt: "A leopard sculpture at the garden's edge at night, with lit umbrellas and animal statues among the tables beyond",
     caption: "The leopard keeping watch over the garden at night",
+    category: "Night",
+  },
+  {
+    src: nightWalkwayBridge,
+    alt: "The wooden walkway at night, lit under thatch and banana leaves, leading towards the dining area",
+    caption: "The lit walkway into the dining area after dark",
     category: "Night",
   },
   {
