@@ -43,7 +43,6 @@ import grillStaffTurningMeat800 from "@/assets/grill-staff-turning-meat-800w.web
 import grillStaffTurningMeat1600 from "@/assets/grill-staff-turning-meat-1600w.webp";
 import chickenOnGrate800 from "@/assets/chicken-on-grate-closeup-800w.webp";
 import chickenOnGrate1600 from "@/assets/chicken-on-grate-closeup-1600w.webp";
-import nyamaChomaGrillCounterWide from "@/assets/nyama-choma-grill-counter-wide.webp";
 import grillBaysTendingFire from "@/assets/grill-bays-tending-fire.webp";
 import seatingLionKudu from "@/assets/seating-lion-kudu.jpg";
 import gazeboArtForSale from "@/assets/gazebo-art-for-sale.jpg";
@@ -324,14 +323,6 @@ export const gallery: GalleryEntry[] = [
     alt: "A wide tray of grilled lamb chops garnished with rosemary",
     caption: "Lamb chops, fresh off the coals",
     category: "Fire",
-  },
-  {
-    src: nyamaChomaGrillCounterWide,
-    alt: "The Nyama Choma grill counter under its metal roof, with the large hooded grill behind it, a staff member at the fire and a woman in African-print clothing beside the red counter",
-    caption: "The Nyama Choma grill counter and fire area",
-    category: "Fire",
-    tall: true,
-    position: "50% 88%",
   },
   {
     src: chickenOnGrate1600,

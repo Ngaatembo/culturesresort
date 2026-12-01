@@ -416,5 +416,5 @@ export const MAPS_PLACE_ID = "ChIJMTkSNeOlMRkRoK7kK4kZYbE";
 /** The owner's Google Business Profile link (shared by the owner). */
 export const MAPS_PROFILE_URL = "https://maps.app.goo.gl/gcG6UrLFCwa21mQj9";
 export const MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=CULTURES+RESORT+TRADITIONAL+AFRICAN+RESTAURANT,+Cnr+Chiremba+and+Southey+Rd,+Harare,+Zimbabwe&z=15&output=embed";
+  "https://maps.google.com/maps?q=CULTURES%20RESORT%20TRADITIONAL%20AFRICAN%20RESTAURANT%2C%20Cnr%20Chiremba%20and%20Southey%20Rd%2C%20Harare&z=15&hl=en&output=embed";
 export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Cultures+Resort%2C+Hillside%2C+Harare&destination_place_id=${MAPS_PLACE_ID}`;

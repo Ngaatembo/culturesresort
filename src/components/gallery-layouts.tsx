@@ -20,6 +20,9 @@ function Photo({
   sizes: string;
   caption?: boolean;
 }) {
+  const [failed, setFailed] = useState(false);
+  // A photo that cannot load is hidden rather than left as an empty tile.
+  if (failed) return null;
   return (
     <button
       type="button"
@@ -37,6 +40,7 @@ function Photo({
         alt={img.alt}
         loading="lazy"
         decoding="async"
+        onError={() => setFailed(true)}
         style={img.position ? { objectPosition: img.position } : undefined}
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] [transition-timing-function:var(--ease-premium)] group-hover:scale-[1.04] motion-reduce:transition-none"
       />
@@ -238,7 +242,8 @@ export function CategoryGallery({
   const [first, ...rest] = photos as [GalleryEntry, ...GalleryEntry[]];
 
   // Too few photos for a sequence: show them large instead of a lone small card.
-  if (layout === "filmstrip" && photos.length <= 2) layout = photos.length === 2 ? "anchor" : "panorama";
+  if (layout === "filmstrip" && photos.length <= 2)
+    layout = photos.length === 2 ? "anchor" : "panorama";
   if (layout === "filmstrip") return <Filmstrip photos={photos} onOpen={onOpen} dark={!!dark} />;
 
   if (layout === "panorama") {
