@@ -28,7 +28,11 @@ const HIDDEN_CAPTIONS = new Set([
   "The garden after dark",
   "Seared steaks, straight to the table",
   "Straight over the coals",
+  "The Nyama Choma grill counter and fire area",
 ]);
+/** Same purpose, matched loosely in case the uploaded copy was re-captioned:
+ *  the wide grill-counter photo with three people (owner asked to remove it). */
+const HIDDEN_PATTERN = /grill counter and fire area|grill counter under its metal roof/i;
 /** Fixed, sensible reading order for the grouped "All" view — not just insertion order. */
 const SECTION_ORDER = ["Garden", "Food", "Fire", "Culture", "Night", "People", "Details"] as const;
 /** Card widths for `srcSet` entries: about a third of the viewport on desktop (the grid has spanning tiles), half on mobile. */
@@ -129,7 +133,12 @@ function Gallery() {
   const gallery = useMemo(() => {
     const uploadedCaptions = new Set(uploaded.map((g) => g.caption));
     return [
-      ...uploaded.filter((g) => !HIDDEN_CAPTIONS.has(g.caption)),
+      ...uploaded.filter(
+        (g) =>
+          !HIDDEN_CAPTIONS.has(g.caption) &&
+          !HIDDEN_PATTERN.test(g.caption) &&
+          !HIDDEN_PATTERN.test(g.alt),
+      ),
       ...bundledGallery.filter(
         (g) => !bundledSources.has(g.caption) && !uploadedCaptions.has(g.caption),
       ),
