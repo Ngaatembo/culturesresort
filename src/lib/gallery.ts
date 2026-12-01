@@ -14,6 +14,7 @@ import staffWelcome from "@/assets/staff-welcome.jpg";
 import gardenLion from "@/assets/garden-lion.jpg";
 import picnicTables from "@/assets/picnic-tables.jpg";
 import nightLeopardStatue from "@/assets/night-leopard-statue.jpg";
+import nightWalkwayBridge from "@/assets/night-walkway-bridge.webp";
 import playArea from "@/assets/play-area.jpg";
 import goatChopsPlate from "@/assets/goat-chops-plate.jpg";
 import entranceNyamaChoma from "@/assets/entrance-nyama-choma.jpg";
@@ -42,7 +43,6 @@ import grillStaffTurningMeat800 from "@/assets/grill-staff-turning-meat-800w.web
 import grillStaffTurningMeat1600 from "@/assets/grill-staff-turning-meat-1600w.webp";
 import chickenOnGrate800 from "@/assets/chicken-on-grate-closeup-800w.webp";
 import chickenOnGrate1600 from "@/assets/chicken-on-grate-closeup-1600w.webp";
-import nyamaChomaGrillCounterWide from "@/assets/nyama-choma-grill-counter-wide.webp";
 import grillBaysTendingFire from "@/assets/grill-bays-tending-fire.webp";
 import seatingLionKudu from "@/assets/seating-lion-kudu.jpg";
 import gazeboArtForSale from "@/assets/gazebo-art-for-sale.jpg";
@@ -325,14 +325,6 @@ export const gallery: GalleryEntry[] = [
     category: "Fire",
   },
   {
-    src: nyamaChomaGrillCounterWide,
-    alt: "The Nyama Choma grill counter under its metal roof, with the large hooded grill behind it, a staff member at the fire and a woman in African-print clothing beside the red counter",
-    caption: "The Nyama Choma grill counter and fire area",
-    category: "Fire",
-    tall: true,
-    position: "50% 88%",
-  },
-  {
     src: chickenOnGrate1600,
     srcSet: `${chickenOnGrate800} 800w, ${chickenOnGrate1600} 1600w`,
     alt: "Golden-brown grilled chicken and other cuts on the grate above glowing coals",
@@ -362,6 +354,12 @@ export const gallery: GalleryEntry[] = [
     src: nightLeopardStatue,
     alt: "A leopard sculpture at the garden's edge at night, with lit umbrellas and animal statues among the tables beyond",
     caption: "The leopard keeping watch over the garden at night",
+    category: "Night",
+  },
+  {
+    src: nightWalkwayBridge,
+    alt: "The wooden walkway at night, lit under thatch and banana leaves, leading towards the dining area",
+    caption: "The lit walkway into the dining area after dark",
     category: "Night",
   },
   {

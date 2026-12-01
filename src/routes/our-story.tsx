@@ -101,12 +101,21 @@ function OurStory() {
                   A welcoming space created for family, friends and shared experiences.
                 </li>
               </ul>
-              <Link
-                to="/reservations"
-                className="eyebrow mt-8 inline-block bg-primary px-6 py-4 text-primary-foreground"
-              >
-                Reserve a table
-              </Link>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link
+                  to="/reservations"
+                  className="eyebrow bg-primary px-6 py-4 text-center text-primary-foreground transition-colors hover:bg-ember"
+                >
+                  Reserve a table
+                </Link>
+                <Link
+                  to="/events"
+                  hash="enquiry"
+                  className="eyebrow border border-border px-6 py-4 text-center transition-colors hover:bg-secondary"
+                >
+                  Plan an event or catering
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>

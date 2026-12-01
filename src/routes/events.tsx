@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FormPrivacyNotice } from "@/components/form-privacy-notice";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Building2, Truck } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Reveal } from "@/components/reveal";
@@ -50,8 +51,38 @@ const steps = [
   },
 ];
 
+type Venue = "onsite" | "offsite";
+
+const venueLabels: Record<Venue, string> = {
+  onsite: "At Cultures Resort (on-site)",
+  offsite: "At my venue (off-site catering)",
+};
+
 function Events() {
   const { business, eventTypes, visitDetails } = useSiteSettings();
+  const [venue, setVenue] = useState<Venue>("onsite");
+  const enquiryRef = useRef<HTMLDivElement>(null);
+
+  // Deep links: /events#catering-offsite pre-selects off-site catering.
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash === "#catering-offsite") {
+        setVenue("offsite");
+        // No element carries this id — take the guest straight to the form.
+        requestAnimationFrame(() =>
+          enquiryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
+      }
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const startEnquiry = (v: Venue) => {
+    setVenue(v);
+    enquiryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const [siteEvents, setSiteEvents] = useState<SiteEventRow[]>([]);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,7 +106,7 @@ function Events() {
         imageAlt="A Cultures Resort team member setting up a long line of chafing dishes on a buffet table under a tent, with stacks of plates ready"
       />
 
-      <section className="bg-clay py-16 text-bone lg:py-24">
+      <section id="catering" className="scroll-mt-20 bg-clay py-16 text-bone lg:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <Reveal className="max-w-2xl">
             <p className="eyebrow text-ochre">Catering, wherever you need it</p>
@@ -89,6 +120,47 @@ function Events() {
               Wherever you're asked, that's where they'll go.
             </p>
           </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-12">
+            {(
+              [
+                {
+                  v: "onsite" as const,
+                  Icon: Building2,
+                  title: "Host at Cultures Resort",
+                  body: "Bring your guests to the garden — Cultures Resort hosts groups up to 200 guests.",
+                  cta: "Enquire about hosting here",
+                },
+                {
+                  v: "offsite" as const,
+                  Icon: Truck,
+                  title: "Catering at your venue",
+                  body: "Hosting at home, a hall or a ceremony venue? The team can bring the food and the fire to you.",
+                  cta: "Enquire about off-site catering",
+                },
+              ] satisfies {
+                v: Venue;
+                Icon: typeof Truck;
+                title: string;
+                body: string;
+                cta: string;
+              }[]
+            ).map(({ v, Icon, title, body, cta }, i) => (
+              <Reveal key={v} delay={i * 90}>
+                <div className="flex h-full flex-col rounded-2xl border border-bone/20 bg-bone/5 p-6 lg:p-8">
+                  <Icon className="h-6 w-6 text-ochre" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-2xl">{title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-bone/80">{body}</p>
+                  <button
+                    type="button"
+                    onClick={() => startEnquiry(v)}
+                    className="eyebrow mt-6 rounded-full bg-bone px-6 py-3.5 text-ink transition-colors hover:bg-ochre"
+                  >
+                    {cta} →
+                  </button>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -130,7 +202,7 @@ function Events() {
         </section>
       ) : null}
 
-      <section className="bg-background py-16 lg:py-20">
+      <section id="planning" className="scroll-mt-20 bg-background py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <Reveal>
             <p className="eyebrow rule-ochre text-primary">How planning works</p>
@@ -208,12 +280,19 @@ function Events() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
-            <div className="border border-border bg-card p-8 lg:p-10">
+          <Reveal
+            delay={120}
+            className="order-first lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-1"
+          >
+            <div
+              id="enquiry"
+              ref={enquiryRef}
+              className="scroll-mt-24 border border-border bg-card p-6 sm:p-8 lg:p-10"
+            >
               <h2 className="font-display text-3xl">Event enquiry</h2>
               <a
                 href={`${business.whatsappHref}?text=${encodeURIComponent(
-                  "Hello Cultures Resort, I'd like to enquire about an event. Type of event: \nDate: \nApprox. guests: ",
+                  `Hello Cultures Resort, I'd like to enquire about an event. Where: ${venueLabels[venue]}\nType of event: \nDate: \nApprox. guests: `,
                 )}`}
                 target="_blank"
                 rel="noreferrer"
@@ -271,6 +350,7 @@ function Events() {
                     const data = new FormData(e.currentTarget);
                     const name = String(data.get("name") ?? "").trim();
                     const phone = String(data.get("phone") ?? "").trim();
+                    const venueArea = String(data.get("venueArea") ?? "").trim();
                     if (name.length < 2 || phone.length < 6) {
                       setError("Please add your name and a phone number we can reach you on.");
                       return;
@@ -285,6 +365,10 @@ function Events() {
                           guestPhone: phone,
                           eventDate: String(data.get("date") ?? "") || undefined,
                           guests: data.get("guests") ? Number(data.get("guests")) : undefined,
+                          // Stored in the existing requirements column, shown in Admin → Events.
+                          requirements:
+                            `Venue: ${venueLabels[venue]}` +
+                            (venue === "offsite" && venueArea ? ` — ${venueArea}` : ""),
                           message: String(data.get("message") ?? "").trim() || undefined,
                         },
                       });
@@ -300,6 +384,41 @@ function Events() {
                     }
                   }}
                 >
+                  <fieldset>
+                    <legend className="eyebrow text-muted-foreground">
+                      Where is it happening?
+                    </legend>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                      {(Object.keys(venueLabels) as Venue[]).map((v) => (
+                        <label
+                          key={v}
+                          className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors ${
+                            venue === v
+                              ? "border-primary bg-primary/5 text-foreground"
+                              : "border-input text-muted-foreground hover:border-foreground/40"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="venue"
+                            value={v}
+                            checked={venue === v}
+                            onChange={() => setVenue(v)}
+                            className="accent-primary"
+                          />
+                          {venueLabels[v]}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  {venue === "offsite" ? (
+                    <Field
+                      label="Venue or area (optional)"
+                      name="venueArea"
+                      maxLength={120}
+                      placeholder="e.g. your home, a hall or venue name"
+                    />
+                  ) : null}
                   <Field label="Your name" name="name" required maxLength={100} />
                   <Field label="Phone / WhatsApp" name="phone" type="tel" required maxLength={30} />
                   <div className="grid gap-5 sm:grid-cols-2">

@@ -63,34 +63,43 @@ export function SiteHeader() {
               Cultures Resort
             </span>
             <span className="eyebrow mt-1 block truncate text-[0.5rem] opacity-70 sm:text-[0.6rem]">
-              Traditional African Restaurant
+              African Hospitality
             </span>
           </span>
         </Link>
 
         <nav className="hidden items-center lg:flex" aria-label="Main">
-          <div className="flex items-center gap-7">
-            {navLinks.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                activeOptions={{ exact: l.to === "/" }}
-                className={cn(
-                  "eyebrow transition-opacity hover:opacity-100",
-                  scrolled ? "text-foreground/80" : "text-bone/85",
-                )}
-                activeProps={{
-                  className:
-                    "!opacity-100 underline decoration-ochre decoration-2 underline-offset-8",
-                }}
-              >
-                {l.label}
-              </Link>
-            ))}
+          <div className="flex items-center gap-5 xl:gap-6">
+            {/* "Home" is left to the logo on desktop to keep the bar on one line. */}
+            {navLinks
+              .filter((l) => l.to !== "/")
+              .map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className={cn(
+                    "eyebrow whitespace-nowrap transition-opacity hover:opacity-100",
+                    scrolled ? "text-foreground/80" : "text-bone/85",
+                  )}
+                  activeProps={{
+                    className:
+                      "!opacity-100 underline decoration-ochre decoration-2 underline-offset-8",
+                  }}
+                >
+                  {l.to === "/events" ? (
+                    <>
+                      <span className="xl:hidden">Events</span>
+                      <span className="hidden xl:inline">{l.label}</span>
+                    </>
+                  ) : (
+                    l.label
+                  )}
+                </Link>
+              ))}
           </div>
           <div
             className={cn(
-              "ml-7 flex items-center gap-3 border-l pl-7",
+              "ml-5 flex items-center gap-3 border-l pl-5 xl:ml-6 xl:pl-6",
               scrolled ? "border-border" : "border-bone/25",
             )}
           >
@@ -113,7 +122,7 @@ export function SiteHeader() {
             </button>
             <Link
               to="/reservations"
-              className="eyebrow bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-ember"
+              className="eyebrow whitespace-nowrap bg-primary px-5 py-3 text-primary-foreground transition-colors hover:bg-ember"
             >
               Reserve a table
             </Link>

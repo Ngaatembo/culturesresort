@@ -17,11 +17,12 @@ export type OrderLine = {
   qty: number;
 };
 
-/** "$4.50" -> 450. Placeholder prices like "On request" become 0. */
-function priceToCents(price: string): number {
-  const match = price.match(/[\d.]+/);
-  if (!match) return 0;
-  return Math.round(parseFloat(match[0]) * 100);
+/** Cart ids are "<menuItemId>" or "<menuItemId>:<optionId>" for a chosen portion. */
+function parseLineId(id: string): { menuItemId: number; optionId?: number } {
+  const [item, option] = id.split(":");
+  return option
+    ? { menuItemId: Number(item), optionId: Number(option) }
+    : { menuItemId: Number(item) };
 }
 
 type PlaceOrderResult = { orderId: number; totalCents: number };
@@ -89,11 +90,8 @@ export function OrderProvider({ children }: { children: ReactNode }) {
             customerName: customer.name,
             customerPhone: customer.phone,
             notes: customer.notes,
-            lines: lines.map((l) => ({
-              name: l.name,
-              priceCents: priceToCents(l.price),
-              qty: l.qty,
-            })),
+            // Only ids and quantities are sent — the server prices the order.
+            lines: lines.map((l) => ({ ...parseLineId(l.id), qty: l.qty })),
           },
         });
         setLines([]);

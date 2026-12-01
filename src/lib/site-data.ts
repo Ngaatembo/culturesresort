@@ -21,7 +21,8 @@ export const business = {
   email: "culturesresort@gmail.com",
   emailAlt: "culturesresortzimbabwe@gmail.com",
   /** VERIFIED — exact GPS pin for the venue, confirmed by the owner. */
-  mapsHref: "https://www.google.com/maps/search/?api=1&query=Cultures+Resort%2C+Hillside%2C+Harare&query_place_id=ChIJMTkSNeOlMRkRoK7kK4kZYbE",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=Cultures+Resort%2C+Hillside%2C+Harare&query_place_id=ChIJMTkSNeOlMRkRoK7kK4kZYbE",
   mapsEmbedHref: "https://www.google.com/maps?q=-17.8362078,31.0696115&output=embed",
   /** VERIFIED — the restaurant's real, live TripAdvisor listing. */
   tripadvisorHref:
@@ -398,10 +399,22 @@ export const galleryCaptions = [
 
 export const navLinks = [
   { label: "Home", to: "/" },
-  { label: "Our Story", to: "/our-story" },
+  { label: "Step Inside", to: "/gallery" },
   { label: "Menu", to: "/menu" },
+  { label: "Our Story", to: "/our-story" },
   { label: "Experience", to: "/experience" },
-  { label: "Gallery", to: "/gallery" },
-  { label: "Events", to: "/events" },
+  { label: "Events & Catering", to: "/events" },
   { label: "Contact", to: "/contact" },
 ] as const;
+
+/** WebAura — the studio that designed and built this website. Change this one
+ * value when WebAura moves to its permanent domain. */
+export const WEBAURA_URL = "https://webaura.ngaatendwew.workers.dev/";
+
+/** Google Maps for the Cultures Resort listing. No API key needed. */
+export const MAPS_PLACE_ID = "ChIJMTkSNeOlMRkRoK7kK4kZYbE";
+/** The owner's Google Business Profile link (shared by the owner). */
+export const MAPS_PROFILE_URL = "https://maps.app.goo.gl/gcG6UrLFCwa21mQj9";
+export const MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=CULTURES%20RESORT%20TRADITIONAL%20AFRICAN%20RESTAURANT%2C%20Cnr%20Chiremba%20and%20Southey%20Rd%2C%20Harare&z=15&hl=en&output=embed";
+export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Cultures+Resort%2C+Hillside%2C+Harare&destination_place_id=${MAPS_PLACE_ID}`;

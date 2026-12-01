@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormPrivacyNotice } from "@/components/form-privacy-notice";
 import { useState } from "react";
+import { LocationMap } from "@/components/location-map";
+import { MAPS_DIRECTIONS_URL, MAPS_PROFILE_URL } from "@/lib/site-data";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
@@ -46,6 +48,40 @@ function Contact() {
         image={gardenImg}
         imageAlt="Life-size zebra, giraffe and elephant sculptures on the lawn among picnic tables"
       />
+
+      {/* Location: embedded Google Map of the verified listing, with directions */}
+      <section id="map" className="bg-background pt-16 lg:pt-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-10">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow rule-ochre text-primary">Find us</p>
+            <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3rem)] leading-[1.05]">
+              In Hillside, Harare
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{business.addressLine}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <a
+                href={MAPS_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow bg-primary px-7 py-4 text-center text-primary-foreground transition-colors hover:bg-ember"
+              >
+                Get directions
+              </a>
+              <a
+                href={MAPS_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow border border-border px-7 py-4 text-center transition-colors hover:bg-secondary"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-8">
+            <LocationMap className="[&_iframe]:lg:aspect-[16/9]" />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:px-10">
