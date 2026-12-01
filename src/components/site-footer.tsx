@@ -3,7 +3,8 @@ import { Facebook, Instagram } from "lucide-react";
 import { TikTokIcon } from "@/components/tiktok-icon";
 import { XIcon } from "@/components/x-icon";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { whatsappLink, whatsappMessages } from "@/lib/site-data";
+import { WEBAURA_URL, whatsappLink, whatsappMessages } from "@/lib/site-data";
+import webauraMark from "@/assets/webaura-mark.webp";
 import { useSiteSettings } from "@/lib/site-settings-query";
 import { useSlotImage } from "@/lib/homepage-images";
 import logoFull from "@/assets/logo-full.png";
@@ -134,6 +135,32 @@ export function SiteFooter() {
         <Link to="/terms" className="underline underline-offset-2 hover:text-ochre">
           Terms
         </Link>
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-[0.7rem] tracking-wide text-bone/45">
+          <span>Website designed &amp; developed by</span>
+          <a
+            href={WEBAURA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WebAura (opens in a new tab)"
+            className="group inline-flex items-center gap-1 rounded-sm font-semibold tracking-normal transition-opacity hover:opacity-100 focus-visible:opacity-100 opacity-90"
+          >
+            <img
+              src={webauraMark}
+              alt=""
+              aria-hidden="true"
+              width={18}
+              height={10}
+              loading="lazy"
+              className="h-2.5 w-auto"
+            />
+            <span className="text-[0.78rem]">
+              <span className="text-[#e8edf5]">Web</span>
+              <span className="bg-gradient-to-r from-[#1263ff] to-[#28d2ff] bg-clip-text text-transparent">
+                Aura
+              </span>
+            </span>
+          </a>
+        </p>
       </div>
     </footer>
   );

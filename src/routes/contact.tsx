@@ -10,6 +10,13 @@ import { createEnquiry } from "@/lib/data/enquiries";
 import { whatsappLink, whatsappMessages } from "@/lib/site-data";
 import { useSiteSettings } from "@/lib/site-settings-query";
 
+/** Google Maps place ID of the Cultures Resort listing (same one the site's
+ * existing directions link uses). No API key is needed for these URLs. */
+const CULTURES_PLACE_ID = "ChIJMTkSNeOlMRkRoK7kK4kZYbE";
+const MAPS_EMBED_URL =
+  "https://www.google.com/maps?q=Cultures+Resort+Traditional+African+Restaurant,+Corner+Chiremba+Road+%26+Southey+Road,+Hillside,+Harare,+Zimbabwe&z=16&output=embed";
+const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Cultures+Resort%2C+Hillside%2C+Harare&destination_place_id=${CULTURES_PLACE_ID}`;
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/contact" }],
@@ -46,6 +53,61 @@ function Contact() {
         image={gardenImg}
         imageAlt="Life-size zebra, giraffe and elephant sculptures on the lawn among picnic tables"
       />
+
+      {/* Location: embedded Google Map of the verified listing, with directions */}
+      <section id="map" className="bg-background pt-16 lg:pt-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-10">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow rule-ochre text-primary">Find us</p>
+            <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3rem)] leading-[1.05]">
+              In Hillside, Harare
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{business.addressLine}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <a
+                href={MAPS_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow bg-primary px-7 py-4 text-center text-primary-foreground transition-colors hover:bg-ember"
+              >
+                Get directions
+              </a>
+              <a
+                href={business.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow border border-border px-7 py-4 text-center transition-colors hover:bg-secondary"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-8">
+            <div className="relative overflow-hidden rounded-[var(--radius-frame)] border border-border bg-secondary">
+              <iframe
+                title="Map showing Cultures Resort at the corner of Chiremba Road and Southey Road, Hillside, Harare"
+                src={MAPS_EMBED_URL}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="block aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-[16/9]"
+              />
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Map not loading?{" "}
+              <a
+                href={business.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-2"
+              >
+                Open Cultures Resort in Google Maps
+              </a>
+              .
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:px-10">

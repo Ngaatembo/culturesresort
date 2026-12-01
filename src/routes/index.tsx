@@ -20,6 +20,8 @@ import thatchedHall800 from "@/assets/optimized/interior-thatched-hall-800w.webp
 import cateringBuffet800 from "@/assets/optimized/catering-buffet-line-800w.webp";
 import gardenGuests from "@/assets/optimized/garden-guests-daytime-900w.webp";
 import potjiePots from "@/assets/potjie-pots-table.webp";
+import grillStaffTurning from "@/assets/grill-staff-turning-meat-800w.webp";
+import { LayeredPhotos } from "@/components/gallery-stories";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
 import fireCookingLoop from "@/assets/video/fire-cooking-loop.mp4";
@@ -90,7 +92,7 @@ const pillars: {
     eyebrow: "Catering",
     title: "On-site and off-site catering",
     body: "Weddings, roora, birthdays and family functions — catered at Cultures Resort or wherever you're hosting.",
-    image: { src: potjiePots, width: 720, height: 479 },
+    image: { src: cateringBuffet800, width: 800, height: 1067 },
     primary: { label: "Enquire about catering", to: "/events", hash: "catering" },
     secondary: { label: "Send an enquiry", to: "/events", hash: "enquiry" },
   },
@@ -568,18 +570,22 @@ function Home() {
       <section id="catering-home" className="grain relative bg-background py-20 lg:py-32">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:items-end lg:gap-16 lg:px-10">
           <Reveal className="lg:col-span-6 lg:col-start-7 lg:row-start-1">
-            <div className="relative overflow-hidden rounded-[var(--radius-frame)]">
-              <LazyImg
-                src={cateringBuffet800}
-                alt="A Cultures Resort team member setting up a long line of chafing dishes on a buffet table under a tent"
-                width={800}
-                height={1067}
-                className="aspect-[4/5] w-full object-cover lg:aspect-[5/6]"
-              />
-              <span className="eyebrow absolute bottom-5 left-5 rounded-full bg-bone/90 px-4 py-2 text-ink backdrop-blur">
-                Catering, wherever you need it
-              </span>
-            </div>
+            <LayeredPhotos
+              main={{
+                src: grillStaffTurning,
+                alt: "Cultures Resort grill staff turning meat over the open coals",
+                width: 800,
+                height: 1067,
+              }}
+              inset={{
+                src: potjiePots,
+                alt: "Three-legged potjie pots and served plates laid out on a wooden table",
+                width: 720,
+                height: 479,
+              }}
+              flip
+              mainAspect="aspect-[4/5] lg:aspect-[5/6]"
+            />
           </Reveal>
           <Reveal delay={120} className="lg:col-span-6 lg:row-start-1">
             <p className="eyebrow rule-ochre text-primary">Catering</p>

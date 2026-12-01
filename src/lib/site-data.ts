@@ -21,7 +21,8 @@ export const business = {
   email: "culturesresort@gmail.com",
   emailAlt: "culturesresortzimbabwe@gmail.com",
   /** VERIFIED — exact GPS pin for the venue, confirmed by the owner. */
-  mapsHref: "https://www.google.com/maps/search/?api=1&query=Cultures+Resort%2C+Hillside%2C+Harare&query_place_id=ChIJMTkSNeOlMRkRoK7kK4kZYbE",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=Cultures+Resort%2C+Hillside%2C+Harare&query_place_id=ChIJMTkSNeOlMRkRoK7kK4kZYbE",
   mapsEmbedHref: "https://www.google.com/maps?q=-17.8362078,31.0696115&output=embed",
   /** VERIFIED — the restaurant's real, live TripAdvisor listing. */
   tripadvisorHref:
@@ -405,3 +406,7 @@ export const navLinks = [
   { label: "Events & Catering", to: "/events" },
   { label: "Contact", to: "/contact" },
 ] as const;
+
+/** WebAura — the studio that designed and built this website. Change this one
+ * value when WebAura moves to its permanent domain. */
+export const WEBAURA_URL = "https://webaura.ngaatendwew.workers.dev/";

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { GalleryStories } from "@/components/gallery-stories";
+import { CategoryGallery } from "@/components/gallery-layouts";
+import { layoutForCategory } from "@/lib/gallery-layout";
 import { Reveal } from "@/components/reveal";
 import { Lightbox } from "@/components/lightbox";
 import { gallery as bundledGallery, images, type GalleryEntry } from "@/lib/gallery";
@@ -9,9 +11,23 @@ import { useSlotImage } from "@/lib/homepage-images";
 import { listGalleryPhotos } from "@/lib/data/gallery-photos";
 import { cn } from "@/lib/utils";
 
-const categories = ["All", "People", "Food", "Fire", "Garden", "Culture", "Night", "Details"] as const;
+const categories = [
+  "All",
+  "People",
+  "Food",
+  "Fire",
+  "Garden",
+  "Culture",
+  "Night",
+  "Details",
+] as const;
 /** Photos held in the admin database that the owner asked to hide from the public gallery. Stopgap for when the admin delete control isn't working; the rows themselves are left untouched. */
-const HIDDEN_CAPTIONS = new Set(["The grounds at sunset", "The garden after dark", "Seared steaks, straight to the table", "Straight over the coals"]);
+const HIDDEN_CAPTIONS = new Set([
+  "The grounds at sunset",
+  "The garden after dark",
+  "Seared steaks, straight to the table",
+  "Straight over the coals",
+]);
 /** Fixed, sensible reading order for the grouped "All" view — not just insertion order. */
 const SECTION_ORDER = ["Garden", "Food", "Fire", "Culture", "Night", "People", "Details"] as const;
 /** Card widths for `srcSet` entries: about a third of the viewport on desktop (the grid has spanning tiles), half on mobile. */
@@ -22,9 +38,16 @@ export const Route = createFileRoute("/gallery")({
     links: [{ rel: "canonical", href: "https://culturesresort.co.zw/gallery" }],
     meta: [
       { title: "Gallery | Cultures Resort, Hillside Harare" },
-      { name: "description", content: "Photographs of the garden, the food, the craft and the cultural atmosphere at Cultures Resort in Hillside, Harare." },
+      {
+        name: "description",
+        content:
+          "Photographs of the garden, the food, the craft and the cultural atmosphere at Cultures Resort in Hillside, Harare.",
+      },
       { property: "og:title", content: "Gallery | Cultures Resort" },
-      { property: "og:description", content: "A look at the garden, the plates and the atmosphere." },
+      {
+        property: "og:description",
+        content: "A look at the garden, the plates and the atmosphere.",
+      },
     ],
   }),
   component: Gallery,
@@ -49,8 +72,21 @@ function GalleryCard({
         className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left shadow-sm transition-shadow duration-300 hover:shadow-lift"
         aria-label={`Open image: ${img.caption}`}
       >
-        <span className={cn("relative block w-full flex-1 overflow-hidden lg:aspect-auto", spanClass ? "aspect-[4/3]" : img.tall ? "aspect-[3/4]" : "aspect-[4/3]")}>
-          <img src={img.src} srcSet={img.srcSet} sizes={img.srcSet ? GALLERY_CARD_SIZES : undefined} alt={img.alt} loading="lazy" style={img.position ? { objectPosition: img.position } : undefined} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <span
+          className={cn(
+            "relative block w-full flex-1 overflow-hidden lg:aspect-auto",
+            spanClass ? "aspect-[4/3]" : img.tall ? "aspect-[3/4]" : "aspect-[4/3]",
+          )}
+        >
+          <img
+            src={img.src}
+            srcSet={img.srcSet}
+            sizes={img.srcSet ? GALLERY_CARD_SIZES : undefined}
+            alt={img.alt}
+            loading="lazy"
+            style={img.position ? { objectPosition: img.position } : undefined}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
           <span className="eyebrow absolute left-3 top-3 rounded-full bg-ink/70 px-3 py-1.5 text-[10px] text-bone backdrop-blur-sm">
             {img.category}
           </span>
@@ -74,12 +110,14 @@ function Gallery() {
     listGalleryPhotos()
       .then((rows) => {
         const activeRows = rows.filter((r) => r.is_deleted === 0);
-        setUploaded(activeRows.map((r) => ({
-          src: `/gallery-image/${r.r2_key}`,
-          alt: r.alt,
-          caption: r.caption,
-          category: r.category as GalleryEntry["category"],
-        })));
+        setUploaded(
+          activeRows.map((r) => ({
+            src: `/gallery-image/${r.r2_key}`,
+            alt: r.alt,
+            caption: r.caption,
+            category: r.category as GalleryEntry["category"],
+          })),
+        );
         setBundledSources(new Set(rows.map((r) => r.bundled_source).filter(Boolean) as string[]));
       })
       .catch(() => {
@@ -89,7 +127,12 @@ function Gallery() {
 
   const gallery = useMemo(() => {
     const uploadedCaptions = new Set(uploaded.map((g) => g.caption));
-    return [...uploaded.filter((g) => !HIDDEN_CAPTIONS.has(g.caption)), ...bundledGallery.filter((g) => !bundledSources.has(g.caption) && !uploadedCaptions.has(g.caption))];
+    return [
+      ...uploaded.filter((g) => !HIDDEN_CAPTIONS.has(g.caption)),
+      ...bundledGallery.filter(
+        (g) => !bundledSources.has(g.caption) && !uploadedCaptions.has(g.caption),
+      ),
+    ];
   }, [uploaded, bundledSources]);
 
   // Grouped by category, in a fixed reading order, regardless of upload order —
@@ -103,50 +146,72 @@ function Gallery() {
   }, [gallery]);
 
   const shownSections = useMemo(
-    () => filter === "All" ? sections : sections.filter((s) => s.category === filter),
+    () => (filter === "All" ? sections : sections.filter((s) => s.category === filter)),
     [sections, filter],
   );
 
   const spanFor = (localIndex: number) => {
     const pattern = localIndex % 7;
-    return pattern === 0 ? "lg:col-span-2 lg:row-span-2" : pattern === 4 ? "col-span-2 lg:col-span-2 lg:row-span-1" : "";
+    return pattern === 0
+      ? "lg:col-span-2 lg:row-span-2"
+      : pattern === 4
+        ? "col-span-2 lg:col-span-2 lg:row-span-1"
+        : "";
   };
 
   return (
     <>
-      <PageHeader eyebrow="Gallery" title="The garden, the plates, the evening" intro="The garden, the grounds, the plates and the people — as they really are." image={craftImg} imageAlt="Carved mask, woven basket and clay pot" />
+      <PageHeader
+        eyebrow="Gallery"
+        title="The garden, the plates, the evening"
+        intro="The garden, the grounds, the plates and the people — as they really are."
+        image={craftImg}
+        imageAlt="Carved mask, woven basket and clay pot"
+      />
       <GalleryStories />
       <section id="all-photos" className="scroll-mt-20 bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
-              <button key={c} type="button" onClick={() => setFilter(c)} aria-pressed={filter === c} className={cn("eyebrow border px-5 py-3 transition-colors", filter === c ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-secondary")}>{c}</button>
+              <button
+                key={c}
+                type="button"
+                onClick={() => setFilter(c)}
+                aria-pressed={filter === c}
+                className={cn(
+                  "eyebrow border px-5 py-3 transition-colors",
+                  filter === c
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border hover:bg-secondary",
+                )}
+              >
+                {c}
+              </button>
             ))}
           </div>
 
-          <div className="mt-12 space-y-16">
+          <div className="mt-12 space-y-20 lg:space-y-28">
             {shownSections.map((section) => (
               <div key={section.category}>
                 {filter === "All" ? (
                   <p className="eyebrow rule-ochre mb-6 text-primary">{section.category}</p>
                 ) : null}
-                <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:auto-rows-[220px]">
-                  {section.photos.map((img, i) => (
-                    <GalleryCard
-                      key={`${img.caption}-${i}`}
-                      img={img}
-                      spanClass={spanFor(i)}
-                      delay={(i % 4) * 70}
-                      onOpen={() => setIndex(gallery.indexOf(img))}
-                    />
-                  ))}
-                </ul>
+                <CategoryGallery
+                  layout={layoutForCategory[section.category] ?? "mosaic"}
+                  photos={section.photos}
+                  onOpen={(img) => setIndex(gallery.indexOf(img))}
+                />
               </div>
             ))}
           </div>
         </div>
       </section>
-      <Lightbox images={gallery.map((g) => ({ src: g.src, alt: g.alt, caption: g.caption }))} index={index} onClose={() => setIndex(null)} onIndexChange={setIndex} />
+      <Lightbox
+        images={gallery.map((g) => ({ src: g.src, alt: g.alt, caption: g.caption }))}
+        index={index}
+        onClose={() => setIndex(null)}
+        onIndexChange={setIndex}
+      />
     </>
   );
 }
