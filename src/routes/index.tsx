@@ -18,7 +18,6 @@ import { useSlotImage } from "@/lib/homepage-images";
 import fireGrill from "@/assets/fire-nyama-choma.jpg";
 import thatchedHall800 from "@/assets/optimized/interior-thatched-hall-800w.webp";
 import cateringBuffet800 from "@/assets/optimized/catering-buffet-line-800w.webp";
-import sunsetGrounds from "@/assets/optimized/night-sunset-grounds-1400w.webp";
 import gardenGuests from "@/assets/optimized/garden-guests-daytime-900w.webp";
 import potjiePots from "@/assets/potjie-pots-table.webp";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
@@ -505,11 +504,12 @@ function Home() {
           <Reveal className="relative lg:col-span-7">
             <div className="overflow-hidden rounded-[var(--radius-frame)]">
               <LazyImg
-                src={sunsetGrounds}
-                alt="The Cultures Resort grounds at sunset: open lawn, thatched gazebo and garden seating under a glowing sky"
-                width={1400}
-                height={933}
-                className="aspect-[4/5] w-full object-cover sm:aspect-[3/2]"
+                {...responsiveProps(images.pavilionWide, responsive.pavilion)}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                alt="The thatched pavilion at Cultures Resort, with a stone path through the garden to the seating under umbrellas"
+                width={1024}
+                height={1536}
+                className="aspect-[4/5] w-full object-cover object-[50%_40%] sm:aspect-[5/4]"
               />
             </div>
             <div className="absolute -bottom-10 right-4 hidden w-[44%] overflow-hidden rounded-[var(--radius-media)] border-[6px] border-ink shadow-2xl sm:block lg:-right-10">
