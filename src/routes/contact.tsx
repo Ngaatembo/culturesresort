@@ -165,16 +165,6 @@ function Contact() {
               </a>
             </div>
 
-            <div className="mt-8 border border-border">
-              <iframe
-                src={business.mapsEmbedHref}
-                title="Map showing Cultures Resort, Hillside, Harare"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-72 w-full"
-              />
-            </div>
-
             <div className="mt-12 border border-border bg-secondary p-6">
               <h2 className="eyebrow text-foreground">Opening hours</h2>
               <ul className="mt-4 space-y-2 text-sm">

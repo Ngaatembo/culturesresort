@@ -299,16 +299,30 @@ export function CategoryGallery({
   }
 
   // Magazine mosaic: varied spans on a dense grid, no card chrome.
+  // Rows must end evenly: trailing single photos are widened so no photo is
+  // left alone with an empty space beside it (2 columns on phones, 4 on desktop).
+  const singles = photos.map((_, i) => i).filter((i) => i % 6 !== 0 && i % 6 !== 3);
+  const cells = (cols: 2 | 4) =>
+    photos.reduce((n, _, i) => n + (i % 6 === 0 ? 4 : i % 6 === 3 ? 2 : 1), 0) % cols;
+  const mobileWiden = new Set(cells(2) ? singles.slice(-1) : []);
+  const desktopWiden = new Set(singles.slice(-((4 - cells(4)) % 4) || singles.length));
   return (
     <ul className="grid grid-flow-dense grid-cols-2 gap-3 lg:auto-rows-[210px] lg:grid-cols-4 lg:gap-4">
       {photos.map((img, i) => {
         const p = i % 6;
+        const single = p !== 0 && p !== 3;
+        const widenMobile = single && mobileWiden.has(i);
+        const widenDesktop = single && desktopWiden.has(i);
         const span =
           p === 0
             ? "col-span-2 row-span-2 aspect-square lg:aspect-auto"
             : p === 3
               ? "col-span-2 aspect-[2/1] lg:aspect-auto"
-              : "aspect-square lg:aspect-auto";
+              : cn(
+                  widenMobile ? "col-span-2 aspect-[2/1]" : "aspect-square",
+                  widenDesktop ? "lg:col-span-2" : widenMobile && "lg:col-span-1",
+                  "lg:aspect-auto",
+                );
         return (
           <li key={`${img.caption}-${i}`} className={cn("min-w-0", span)}>
             <Photo
