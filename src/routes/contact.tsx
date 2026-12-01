@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormPrivacyNotice } from "@/components/form-privacy-notice";
 import { useState } from "react";
+import { LocationMap } from "@/components/location-map";
+import { MAPS_DIRECTIONS_URL, MAPS_PROFILE_URL } from "@/lib/site-data";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
@@ -9,15 +11,6 @@ import { useSlotImage } from "@/lib/homepage-images";
 import { createEnquiry } from "@/lib/data/enquiries";
 import { whatsappLink, whatsappMessages } from "@/lib/site-data";
 import { useSiteSettings } from "@/lib/site-settings-query";
-
-/** Google Maps place ID of the Cultures Resort listing (same one the site's
- * existing directions link uses). No API key is needed for these URLs. */
-const CULTURES_PLACE_ID = "ChIJMTkSNeOlMRkRoK7kK4kZYbE";
-const MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=Cultures+Resort+Traditional+African+Restaurant,+Cnr+Chiremba+and+Southey+Rd,+Harare,+Zimbabwe&z=16&output=embed";
-/** The owner's Google Business Profile link (shared by the owner). */
-const MAPS_PROFILE_URL = "https://maps.app.goo.gl/CbSrSjdCuHcEEkoKA";
-const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Cultures+Resort%2C+Hillside%2C+Harare&destination_place_id=${CULTURES_PLACE_ID}`;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -85,28 +78,7 @@ function Contact() {
             </div>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-8">
-            <div className="relative overflow-hidden rounded-[var(--radius-frame)] border border-border bg-secondary">
-              <iframe
-                title="Map showing Cultures Resort at the corner of Chiremba Road and Southey Road, Hillside, Harare"
-                src={MAPS_EMBED_URL}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="block aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-[16/9]"
-              />
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Map not loading?{" "}
-              <a
-                href={MAPS_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-2"
-              >
-                Open Cultures Resort in Google Maps
-              </a>
-              .
-            </p>
+            <LocationMap className="[&_iframe]:lg:aspect-[16/9]" />
           </Reveal>
         </div>
       </section>

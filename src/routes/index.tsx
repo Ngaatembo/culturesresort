@@ -22,6 +22,8 @@ import gardenGuests from "@/assets/optimized/garden-guests-daytime-900w.webp";
 import potjiePots from "@/assets/potjie-pots-table.webp";
 import grillStaffTurning from "@/assets/grill-staff-turning-meat-800w.webp";
 import { LayeredPhotos } from "@/components/gallery-stories";
+import { LocationMap } from "@/components/location-map";
+import { MAPS_DIRECTIONS_URL } from "@/lib/site-data";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
 import fireCookingLoop from "@/assets/video/fire-cooking-loop.mp4";
@@ -946,6 +948,22 @@ function Home() {
                 Enquire about an event
               </Link>
             </div>
+          </Reveal>
+        </div>
+        <div className="mx-auto mt-12 max-w-7xl px-5 lg:mt-16 lg:px-10">
+          <Reveal>
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+              <p className="eyebrow rule-ochre text-primary">On the map</p>
+              <a
+                href={MAPS_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow bg-primary px-7 py-4 text-primary-foreground transition-colors hover:bg-ember"
+              >
+                Get directions
+              </a>
+            </div>
+            <LocationMap />
           </Reveal>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { GalleryStories } from "@/components/gallery-stories";
+import { VisitStory } from "@/components/visit-story";
 import { CategoryGallery } from "@/components/gallery-layouts";
 import { layoutForCategory } from "@/lib/gallery-layout";
 import { Reveal } from "@/components/reveal";
@@ -206,6 +207,7 @@ function Gallery() {
           </div>
         </div>
       </section>
+      <VisitStory />
       <Lightbox
         images={gallery.map((g) => ({ src: g.src, alt: g.alt, caption: g.caption }))}
         index={index}
