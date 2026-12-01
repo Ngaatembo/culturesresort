@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { GalleryStories } from "@/components/gallery-stories";
 import { Reveal } from "@/components/reveal";
 import { Lightbox } from "@/components/lightbox";
 import { gallery as bundledGallery, images, type GalleryEntry } from "@/lib/gallery";
@@ -114,7 +115,8 @@ function Gallery() {
   return (
     <>
       <PageHeader eyebrow="Gallery" title="The garden, the plates, the evening" intro="The garden, the grounds, the plates and the people — as they really are." image={craftImg} imageAlt="Carved mask, woven basket and clay pot" />
-      <section className="bg-background py-16 lg:py-24">
+      <GalleryStories />
+      <section id="all-photos" className="scroll-mt-20 bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
