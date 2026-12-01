@@ -76,13 +76,19 @@ export const placeOrder = createServerFn({ method: "POST" })
       ).results;
       let name = item.name;
       let priceCents = item.price_cents;
+      if (!options.length && line.optionId !== undefined) {
+        throw new Error(
+          "A portion was chosen for a dish that has no portions. Please refresh the menu.",
+        );
+      }
       if (options.length) {
-        // A dish with portions: use the chosen portion, or — when added from a
-        // "From …" price with no portion picked — the cheapest one, as shown.
+        // A dish with portions must name one; a single-portion dish uses its only option.
         const chosen =
           line.optionId !== undefined
             ? options.find((o) => o.id === line.optionId)
-            : options.reduce((min, o) => (o.price_cents < min.price_cents ? o : min));
+            : options.length === 1
+              ? options[0]
+              : undefined;
         if (!chosen) {
           throw new Error(
             "One of the portions in your order is no longer available. Please refresh the menu and try again.",
@@ -106,13 +112,24 @@ export const placeOrder = createServerFn({ method: "POST" })
     const orderId = orderResult.meta.last_row_id;
     if (!orderId) throw new Error("Could not create the order.");
 
-    for (const line of pricedLines) {
+    // All lines go in one batch (a single D1 transaction). If that fails, the
+    // order header is removed so the kitchen never sees a half-written order.
+    const insertItem = db.prepare(
+      "INSERT INTO order_items (order_id, menu_item_id, name, price_cents, qty) VALUES (?, ?, ?, ?, ?)",
+    );
+    try {
+      await db.batch(
+        pricedLines.map((line) =>
+          insertItem.bind(orderId, line.menuItemId, line.name, line.priceCents, line.qty),
+        ),
+      );
+    } catch (err) {
       await db
-        .prepare(
-          "INSERT INTO order_items (order_id, menu_item_id, name, price_cents, qty) VALUES (?, ?, ?, ?, ?)",
-        )
-        .bind(orderId, line.menuItemId, line.name, line.priceCents, line.qty)
-        .run();
+        .prepare("DELETE FROM orders WHERE id = ?")
+        .bind(orderId)
+        .run()
+        .catch(() => {});
+      throw err instanceof Error ? err : new Error("Could not save the order. Please try again.");
     }
 
     const itemCount = lines.reduce((sum, line) => sum + line.qty, 0);

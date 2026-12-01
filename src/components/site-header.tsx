@@ -63,7 +63,7 @@ export function SiteHeader() {
               Cultures Resort
             </span>
             <span className="eyebrow mt-1 block truncate text-[0.5rem] opacity-70 sm:text-[0.6rem]">
-              Traditional African Restaurant
+              African Hospitality Destination
             </span>
           </span>
         </Link>
@@ -77,7 +77,6 @@ export function SiteHeader() {
                 <Link
                   key={l.to}
                   to={l.to}
-                  activeOptions={{ exact: l.to === "/" }}
                   className={cn(
                     "eyebrow whitespace-nowrap transition-opacity hover:opacity-100",
                     scrolled ? "text-foreground/80" : "text-bone/85",

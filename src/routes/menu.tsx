@@ -355,13 +355,16 @@ function Menu() {
                                   </p>
                                   {hasChoice ? (
                                     (() => {
-                                      const chosenId =
-                                        selectedOption[item.id] ?? item.options[0]!.id;
+                                      // No portion is pre-selected: the guest must pick one.
+                                      const chosenId = selectedOption[item.id];
                                       const chosenOption =
-                                        item.options.find((o) => o.id === chosenId) ??
-                                        item.options[0]!;
-                                      const optionId = `${item.id}:${chosenOption.id}`;
-                                      const optionName = `${item.name} (${chosenOption.label})`;
+                                        item.options.find((o) => o.id === chosenId) ?? null;
+                                      const optionId = chosenOption
+                                        ? `${item.id}:${chosenOption.id}`
+                                        : "";
+                                      const optionName = chosenOption
+                                        ? `${item.name} (${chosenOption.label})`
+                                        : item.name;
                                       return (
                                         <div className="mt-4 space-y-3">
                                           <div className="space-y-2">
@@ -370,7 +373,7 @@ function Menu() {
                                             </p>
                                             <div className="grid gap-2 sm:grid-cols-2">
                                               {item.options.map((option) => {
-                                                const selected = option.id === chosenOption.id;
+                                                const selected = option.id === chosenOption?.id;
                                                 return (
                                                   <button
                                                     key={option.id}
@@ -403,7 +406,9 @@ function Menu() {
                                           </div>
                                           <button
                                             type="button"
+                                            disabled={!chosenOption}
                                             onClick={() =>
+                                              chosenOption &&
                                               add({
                                                 id: optionId,
                                                 name: optionName,
@@ -411,11 +416,19 @@ function Menu() {
                                                 price: chosenOption.price,
                                               })
                                             }
-                                            aria-label={`Add ${optionName} to your order, ${chosenOption.price}`}
-                                            className="eyebrow flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-3 text-bone transition-colors hover:bg-ink/90"
+                                            aria-label={
+                                              chosenOption
+                                                ? `Add ${optionName} to your order, ${chosenOption.price}`
+                                                : `Choose a portion of ${item.name} first`
+                                            }
+                                            className="eyebrow flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-3 text-bone transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:bg-ink/40"
                                           >
                                             <Plus className="h-4 w-4" aria-hidden="true" />
-                                            {has(optionId) ? "Added — add another" : "Add to order"}
+                                            {!chosenOption
+                                              ? "Choose a portion"
+                                              : has(optionId)
+                                                ? "Added — add another"
+                                                : "Add to order"}
                                           </button>
                                         </div>
                                       );

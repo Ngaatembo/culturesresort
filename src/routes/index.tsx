@@ -302,7 +302,12 @@ function Home() {
           <ul className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-14 lg:gap-8">
             {pillars.map((p, i) => (
               <Reveal as="li" key={p.title} delay={i * 90}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                <article
+                  className={cn(
+                    "group flex h-full flex-col overflow-hidden rounded-2xl border border-border border-t-4 bg-card shadow-sm",
+                    ["border-t-primary", "border-t-ochre", "border-t-leaf"][i],
+                  )}
+                >
                   <Link
                     to={p.primary.to}
                     {...(p.primary.hash ? { hash: p.primary.hash } : {})}
@@ -324,11 +329,11 @@ function Home() {
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                       {p.body}
                     </p>
-                    <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                    <div className="mt-6 flex flex-col gap-2">
                       <Link
                         to={p.primary.to}
                         {...(p.primary.hash ? { hash: p.primary.hash } : {})}
-                        className="eyebrow rounded-full bg-primary px-6 py-3.5 text-center text-primary-foreground transition-colors hover:bg-ember"
+                        className="eyebrow w-full rounded-full bg-primary px-6 py-3.5 text-center text-primary-foreground transition-colors hover:bg-ember"
                       >
                         {p.primary.label}
                       </Link>
@@ -584,21 +589,31 @@ function Home() {
                         <h3 className="min-w-0 font-display text-lg leading-tight">{dish.name}</h3>
                         <span className="shrink-0 text-sm text-bone/70">{dish.price}</span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          add({
-                            id: String(dish.id),
-                            name: dish.name,
-                            category: dish.categoryTitle,
-                            price: dish.price,
-                          })
-                        }
-                        className="eyebrow mt-3 flex w-full items-center justify-center gap-2 border border-bone/25 px-3 py-2.5 text-bone/85 transition-colors hover:bg-bone/10"
-                      >
-                        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        {has(String(dish.id)) ? "Added — add another" : "Add to enquiry"}
-                      </button>
+                      {dish.options.length > 1 ? (
+                        // Dishes with portions: the guest picks one on the menu.
+                        <Link
+                          to="/menu"
+                          className="eyebrow mt-3 flex w-full items-center justify-center gap-2 border border-bone/25 px-3 py-2.5 text-bone/85 transition-colors hover:bg-bone/10"
+                        >
+                          Choose a portion on the menu →
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            add({
+                              id: String(dish.id),
+                              name: dish.name,
+                              category: dish.categoryTitle,
+                              price: dish.price,
+                            })
+                          }
+                          className="eyebrow mt-3 flex w-full items-center justify-center gap-2 border border-bone/25 px-3 py-2.5 text-bone/85 transition-colors hover:bg-bone/10"
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                          {has(String(dish.id)) ? "Added — add another" : "Add to enquiry"}
+                        </button>
+                      )}
                     </div>
                   </li>
                 ) : (
