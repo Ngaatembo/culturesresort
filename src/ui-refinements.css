@@ -36,9 +36,44 @@
     text-wrap: pretty;
   }
 
-  /* One consistent image/card corner treatment. */
+  /* Radius system: media and content surfaces share one soft corner;
+     framed heroes use a larger one; every action is a pill. */
   main .rounded-2xl {
-    border-radius: 0.75rem;
+    border-radius: var(--radius-media);
+  }
+
+  main .bg-card.border,
+  main .bg-secondary.border,
+  main form .border.bg-background:not(input):not(select):not(textarea) {
+    border-radius: var(--radius-media);
+  }
+
+  main input:not([type="radio"]):not([type="checkbox"]),
+  main select {
+    border-radius: 9999px;
+  }
+
+  main textarea {
+    border-radius: 1.25rem;
+  }
+
+  a.eyebrow[class*="px-"],
+  button.eyebrow[class*="px-"] {
+    border-radius: 9999px;
+  }
+
+  /* Framed hero: the opening photograph sits inside the page with a soft
+     edge, like a printed plate, instead of bleeding to the screen edge. */
+  .hero-frame {
+    margin-inline: 0.5rem;
+    border-radius: 0 0 var(--radius-frame) var(--radius-frame);
+    isolation: isolate;
+  }
+
+  @media (min-width: 640px) {
+    .hero-frame {
+      margin-inline: 0.75rem;
+    }
   }
 
   /* Reduce the largest utility-generated gaps without changing layout intent. */

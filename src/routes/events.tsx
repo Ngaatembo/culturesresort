@@ -66,7 +66,13 @@ function Events() {
   // Deep links: /events#catering-offsite pre-selects off-site catering.
   useEffect(() => {
     const sync = () => {
-      if (window.location.hash === "#catering-offsite") setVenue("offsite");
+      if (window.location.hash === "#catering-offsite") {
+        setVenue("offsite");
+        // No element carries this id — take the guest straight to the form.
+        requestAnimationFrame(() =>
+          enquiryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);

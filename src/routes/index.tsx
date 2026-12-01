@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { Flame, Palette, Play, Plus, Star, Trees, Users, Volume2, VolumeX } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ParallaxImage } from "@/components/parallax-image";
-import { ExperienceGrid } from "@/components/experience-grid";
 import { DishMedia } from "@/components/dish-media";
 import { TrustReviews } from "@/components/trust-reviews";
 import { testimonials } from "@/lib/site-data";
@@ -19,6 +18,9 @@ import { useSlotImage } from "@/lib/homepage-images";
 import fireGrill from "@/assets/fire-nyama-choma.jpg";
 import thatchedHall800 from "@/assets/optimized/interior-thatched-hall-800w.webp";
 import cateringBuffet800 from "@/assets/optimized/catering-buffet-line-800w.webp";
+import sunsetGrounds from "@/assets/optimized/night-sunset-grounds-1400w.webp";
+import gardenGuests from "@/assets/optimized/garden-guests-daytime-900w.webp";
+import potjiePots from "@/assets/potjie-pots-table.webp";
 import grillStaffLiftingChicken800 from "@/assets/grill-staff-lifting-chicken-800w.webp";
 import grillStaffLiftingChicken1600 from "@/assets/grill-staff-lifting-chicken-1600w.webp";
 import fireCookingLoop from "@/assets/video/fire-cooking-loop.mp4";
@@ -89,7 +91,7 @@ const pillars: {
     eyebrow: "Catering",
     title: "On-site and off-site catering",
     body: "Weddings, roora, birthdays and family functions — catered at Cultures Resort or wherever you're hosting.",
-    image: { src: cateringBuffet800, width: 800, height: 1067 },
+    image: { src: potjiePots, width: 720, height: 479 },
     primary: { label: "Enquire about catering", to: "/events", hash: "catering" },
     secondary: { label: "Send an enquiry", to: "/events", hash: "enquiry" },
   },
@@ -176,7 +178,7 @@ function Home() {
     <>
       <LogoIntroOverlay />
       {/* Hero */}
-      <section className="relative flex min-h-[92svh] items-end overflow-hidden">
+      <section className="hero-frame relative flex min-h-[92svh] items-end overflow-hidden">
         <ParallaxImage strength={44} className="absolute inset-0 h-full w-full">
           {playVideo && !heroEnded ? (
             <video
@@ -353,179 +355,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Intro */}
-      <section id="story" className="grain bg-background py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 lg:grid-cols-12 lg:px-10">
-          <Reveal className="relative lg:col-span-5">
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink">
-              <LazyVideo
-                ref={craftVideoRef}
-                src={fireCookingLoop}
-                poster={responsive.fire.smallest}
-                muted={craftMuted}
-                loop
-                aria-label="Behind the craft: cooking over the open fire at Cultures Resort"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-              <p className="eyebrow absolute left-5 top-5 text-bone/85">Behind the craft</p>
-              <button
-                type="button"
-                onClick={() => setCraftMuted((m) => !m)}
-                aria-label={craftMuted ? "Turn sound on" : "Turn sound off"}
-                className="absolute bottom-5 right-5 grid h-10 w-10 place-items-center rounded-full bg-ink/60 text-bone backdrop-blur transition-colors hover:bg-ink/80"
-              >
-                {craftMuted ? (
-                  <VolumeX className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-            <div className="absolute -bottom-6 -right-6 hidden max-w-[13rem] rounded-2xl border border-border bg-card p-5 shadow-lift sm:block">
-              <p className="font-display text-3xl italic text-primary">est.</p>
-              <p className="mt-1 text-sm leading-snug text-muted-foreground">
-                A garden built around craft, fire and shared tables.
-              </p>
-            </div>
-          </Reveal>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal>
-              <p className="eyebrow rule-ochre text-primary">Our table</p>
-              <p className="mt-6 font-display text-2xl italic leading-tight text-primary sm:text-3xl">
-                Come hungry. Stay awhile.
-              </p>
-              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
-                A place to eat, relax and spend time together
-              </h2>
-            </Reveal>
-            <Reveal delay={120}>
-              <div className="mt-6 space-y-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                <p>
-                  Cultures Resort sits on the corner of Chiremba and Southey Road in Hillside,
-                  Harare. It was built around a simple idea: that African food is best shared
-                  slowly, outdoors, with people you like.
-                </p>
-                <p>
-                  The kitchen cooks traditional dishes. The grounds hold African art, handcrafted
-                  objects and shade trees. Families come for lunch and stay through the afternoon.
-                </p>
-                <Link
-                  to="/our-story"
-                  className="eyebrow inline-block border-b border-primary pb-2 text-primary"
-                >
-                  Read our story
-                </Link>
-              </div>
-            </Reveal>
-            <Reveal delay={200} className="mt-12 grid gap-6 sm:grid-cols-2">
-              {[
-                { title: "Traditional cooking", body: "Slow, open-fire dishes.", Icon: Flame },
-                { title: "Open ground", body: "Tables spread across the garden.", Icon: Trees },
-                {
-                  title: "Craft on show",
-                  body: "Carved wood, clay and woven fibre.",
-                  Icon: Palette,
-                },
-                { title: "Room for everyone", body: "Long tables, kids welcome.", Icon: Users },
-              ].map(({ title, body, Icon }) => (
-                <div key={title} className="flex items-start gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-secondary text-primary">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-base leading-tight">{title}</p>
-                    <p className="mt-1 text-sm leading-snug text-muted-foreground">{body}</p>
-                  </div>
-                </div>
-              ))}
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Moments — a real photo grid (not a flattened collage) so every tile stays crisp */}
-      <section className="bg-background py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-10">
-          <Reveal className="mb-10 text-center">
-            <p className="eyebrow rule-ochre mx-auto text-primary">In one look</p>
-            <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
-              Food, fire, craft and garden
-            </h2>
-          </Reveal>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:gap-3">
-            <Reveal className="col-span-2 row-span-2 overflow-hidden rounded-2xl">
-              <LazyImg
-                {...responsiveProps(images.pavilionWide, responsive.pavilion)}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                alt="The thatched dining pavilion seen across the lawn, with a stone path and crocodile and antelope sculptures"
-                width={1024}
-                height={1536}
-                className="h-full min-h-[16rem] w-full object-cover"
-              />
-            </Reveal>
-            <Reveal delay={60} className="overflow-hidden rounded-2xl">
-              <LazyImg
-                {...responsiveProps(images.craft, responsive.craft)}
-                sizes="(min-width: 640px) 25vw, 50vw"
-                alt="A staff member in traditional beadwork admiring a hand-drawn buffalo artwork on the brick pavilion wall"
-                width={1145}
-                height={1374}
-                className="aspect-square w-full object-cover"
-              />
-            </Reveal>
-            <Reveal delay={90} className="overflow-hidden rounded-2xl">
-              <LazyImg
-                {...responsiveProps(images.chickenOnGrate800, responsive.chicken)}
-                sizes="(min-width: 640px) 25vw, 50vw"
-                alt="Golden-brown grilled chicken and other cuts on the grate above glowing coals"
-                width={800}
-                height={1067}
-                className="aspect-square w-full object-cover object-[50%_32%]"
-              />
-            </Reveal>
-            <Reveal delay={120} className="overflow-hidden rounded-2xl">
-              <LazyImg
-                {...responsiveProps(cultureImg, responsive.drums)}
-                sizes="(min-width: 640px) 25vw, 50vw"
-                alt="A staff member in traditional-pattern uniform beside African paintings and art on display"
-                width={940}
-                height={1674}
-                className="aspect-square w-full object-cover"
-              />
-            </Reveal>
-            <Reveal delay={150} className="overflow-hidden rounded-2xl">
-              <LazyImg
-                {...responsiveProps(images.gardenZebraSignpost, responsive.zebra)}
-                sizes="(min-width: 640px) 25vw, 50vw"
-                alt="A zebra sculpture beside a signpost of African destinations, with umbrellas and picnic tables behind"
-                width={810}
-                height={1080}
-                className="aspect-square w-full object-cover"
-              />
-            </Reveal>
-            <Reveal delay={180} className="col-span-2 overflow-hidden rounded-2xl">
-              <LazyImg
-                {...responsiveProps(images.feastPlatterMixed, responsive.feast)}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                alt="Large mixed grill platter at Cultures Resort: sadza, brown rice, jollof rice, grilled chicken, chips, greens and gravy"
-                width={1920}
-                height={2560}
-                className="aspect-[16/9] w-full object-cover object-center sm:aspect-[21/9]"
-              />
-            </Reveal>
-          </div>
-          <Reveal delay={210} className="mt-8 text-center">
-            <Link
-              to="/gallery"
-              className="eyebrow inline-block border-b border-primary pb-2 text-primary"
-            >
-              See the full gallery →
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Food */}
       <section className="bg-clay text-bone">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-1 px-1 pt-1 lg:grid-cols-3 lg:gap-2 lg:px-2 lg:pt-2">
@@ -667,26 +496,229 @@ function Home() {
         </div>
       </section>
 
-      {/* Experience */}
-      <section className="bg-background pb-10 pt-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-10">
-          <Reveal>
-            <p className="eyebrow rule-ochre text-primary">The experience</p>
-            <h2 className="mt-6 max-w-2xl font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
-              Four things people come back for
+      {/* Events & celebrations — the genuine grounds, shown large */}
+      <section
+        id="celebrations"
+        className="relative overflow-hidden bg-ink py-20 text-bone lg:py-32"
+      >
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-10">
+          <Reveal className="relative lg:col-span-7">
+            <div className="overflow-hidden rounded-[var(--radius-frame)]">
+              <LazyImg
+                src={sunsetGrounds}
+                alt="The Cultures Resort grounds at sunset: open lawn, thatched gazebo and garden seating under a glowing sky"
+                width={1400}
+                height={933}
+                className="aspect-[4/5] w-full object-cover sm:aspect-[3/2]"
+              />
+            </div>
+            <div className="absolute -bottom-10 right-4 hidden w-[44%] overflow-hidden rounded-[var(--radius-media)] border-[6px] border-ink shadow-2xl sm:block lg:-right-10">
+              <LazyImg
+                src={gardenGuests}
+                alt="Guests at tables under umbrellas on the Cultures Resort lawn on a sunny day"
+                width={900}
+                height={675}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-5 lg:pl-4">
+            <p className="eyebrow rule-ochre text-ochre">Events &amp; celebrations</p>
+            <h2 className="mt-6 font-display text-[clamp(2.4rem,4.6vw,3.9rem)] leading-[1.02]">
+              Celebrate under the thatch
+              <em className="block text-ochre">and the open sky.</em>
             </h2>
+            <p className="mt-6 max-w-md leading-relaxed text-bone/75">
+              Birthdays, family gatherings, weddings, roora and business functions — hosted at
+              Cultures Resort for groups up to 200 guests.
+            </p>
+            <dl className="mt-9 grid grid-cols-2 gap-6 border-t border-bone/15 pt-6">
+              <div>
+                <dt className="eyebrow text-bone/55">Groups</dt>
+                <dd className="mt-2 font-display text-3xl">Up to 200</dd>
+              </div>
+              <div>
+                <dt className="eyebrow text-bone/55">Planning</dt>
+                <dd className="mt-2 font-display text-xl leading-snug">
+                  Confirmed with you directly
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <Link
+                to="/events"
+                hash="enquiry"
+                className="eyebrow bg-ochre px-8 py-4 text-center text-ink transition-colors hover:bg-bone"
+              >
+                Plan an event
+              </Link>
+              <Link
+                to="/events"
+                hash="planning"
+                className="eyebrow text-center text-bone/80 underline decoration-ochre/60 underline-offset-8 hover:text-bone"
+              >
+                How planning works
+              </Link>
+            </div>
           </Reveal>
-          <div className="mt-14">
-            <ExperienceGrid />
+        </div>
+      </section>
+
+      {/* Catering — on-site and off-site, side by side */}
+      <section id="catering-home" className="grain relative bg-background py-20 lg:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:items-end lg:gap-16 lg:px-10">
+          <Reveal className="lg:col-span-6 lg:col-start-7 lg:row-start-1">
+            <div className="relative overflow-hidden rounded-[var(--radius-frame)]">
+              <LazyImg
+                src={cateringBuffet800}
+                alt="A Cultures Resort team member setting up a long line of chafing dishes on a buffet table under a tent"
+                width={800}
+                height={1067}
+                className="aspect-[4/5] w-full object-cover lg:aspect-[5/6]"
+              />
+              <span className="eyebrow absolute bottom-5 left-5 rounded-full bg-bone/90 px-4 py-2 text-ink backdrop-blur">
+                Catering, wherever you need it
+              </span>
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-6 lg:row-start-1">
+            <p className="eyebrow rule-ochre text-primary">Catering</p>
+            <h2 className="mt-6 max-w-xl font-display text-[clamp(2.4rem,4.6vw,3.9rem)] leading-[1.02]">
+              We bring the food
+              <em className="block text-primary">and the fire to you.</em>
+            </h2>
+            <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground">
+              Catering is a big part of what this family business does — weddings, roora and
+              traditional ceremonies, birthdays, family functions, and gatherings of every kind.
+            </p>
+            <ol className="mt-10 divide-y divide-border border-y border-border">
+              {[
+                {
+                  n: "01",
+                  title: "On-site, at Cultures Resort",
+                  body: "Bring your guests to the garden — Cultures Resort hosts groups up to 200 guests.",
+                  hash: "catering",
+                  cta: "Enquire about on-site",
+                },
+                {
+                  n: "02",
+                  title: "Off-site, at your venue",
+                  body: "Hosting at home, a hall or a ceremony venue? The team can bring the food and the fire to you.",
+                  hash: "catering-offsite",
+                  cta: "Enquire about off-site",
+                },
+              ].map((o) => (
+                <li
+                  key={o.n}
+                  className="grid gap-3 py-6 sm:grid-cols-[3.5rem_1fr] sm:items-start sm:gap-6"
+                >
+                  <span className="font-display text-2xl text-primary">{o.n}</span>
+                  <div>
+                    <h3 className="font-display text-2xl leading-snug">{o.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{o.body}</p>
+                    <Link
+                      to="/events"
+                      hash={o.hash}
+                      className="eyebrow mt-4 inline-block whitespace-nowrap border border-foreground/20 px-5 py-3 text-center transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    >
+                      {o.cta} →
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Intro */}
+      <section id="story" className="grain bg-background py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 lg:grid-cols-12 lg:px-10">
+          <Reveal className="relative lg:col-span-5">
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink">
+              <LazyVideo
+                ref={craftVideoRef}
+                src={fireCookingLoop}
+                poster={responsive.fire.smallest}
+                muted={craftMuted}
+                loop
+                aria-label="Behind the craft: cooking over the open fire at Cultures Resort"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+              <p className="eyebrow absolute left-5 top-5 text-bone/85">Behind the craft</p>
+              <button
+                type="button"
+                onClick={() => setCraftMuted((m) => !m)}
+                aria-label={craftMuted ? "Turn sound on" : "Turn sound off"}
+                className="absolute bottom-5 right-5 grid h-10 w-10 place-items-center rounded-full bg-ink/60 text-bone backdrop-blur transition-colors hover:bg-ink/80"
+              >
+                {craftMuted ? (
+                  <VolumeX className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+            <div className="absolute -bottom-6 -right-6 hidden max-w-[13rem] rounded-2xl border border-border bg-card p-5 shadow-lift sm:block">
+              <p className="font-display text-3xl italic text-primary">est.</p>
+              <p className="mt-1 text-sm leading-snug text-muted-foreground">
+                A garden built around craft, fire and shared tables.
+              </p>
+            </div>
+          </Reveal>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Reveal>
+              <p className="eyebrow rule-ochre text-primary">Our table</p>
+              <p className="mt-6 font-display text-2xl italic leading-tight text-primary sm:text-3xl">
+                Come hungry. Stay awhile.
+              </p>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight">
+                A place to eat, relax and spend time together
+              </h2>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="mt-6 space-y-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                <p>
+                  Cultures Resort sits on the corner of Chiremba and Southey Road in Hillside,
+                  Harare. It was built around a simple idea: that African food is best shared
+                  slowly, outdoors, with people you like.
+                </p>
+                <p>
+                  The kitchen cooks traditional dishes. The grounds hold African art, handcrafted
+                  objects and shade trees. Families come for lunch and stay through the afternoon.
+                </p>
+                <Link
+                  to="/our-story"
+                  className="eyebrow inline-block border-b border-primary pb-2 text-primary"
+                >
+                  Read our story
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal delay={200} className="mt-12 grid gap-6 sm:grid-cols-2">
+              {[
+                { title: "Traditional cooking", body: "Slow, open-fire dishes.", Icon: Flame },
+                { title: "Open ground", body: "Tables spread across the garden.", Icon: Trees },
+                {
+                  title: "Craft on show",
+                  body: "Carved wood, clay and woven fibre.",
+                  Icon: Palette,
+                },
+                { title: "Room for everyone", body: "Long tables, kids welcome.", Icon: Users },
+              ].map(({ title, body, Icon }) => (
+                <div key={title} className="flex items-start gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-secondary text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-base leading-tight">{title}</p>
+                    <p className="mt-1 text-sm leading-snug text-muted-foreground">{body}</p>
+                  </div>
+                </div>
+              ))}
+            </Reveal>
           </div>
-          <Reveal className="mt-12">
-            <Link
-              to="/experience"
-              className="eyebrow inline-block border-b border-primary pb-2 text-primary"
-            >
-              Explore the grounds
-            </Link>
-          </Reveal>
         </div>
       </section>
 
@@ -814,7 +846,7 @@ function Home() {
           alt="A staff member in traditional-pattern uniform beside African paintings and art on display"
           width={1600}
           height={1067}
-          className="h-[70svh] w-full object-cover"
+          className="h-[56svh] w-full object-cover lg:h-[64svh]"
         />
         <div className="absolute inset-0 flex items-center bg-ink/60">
           <div className="mx-auto w-full max-w-7xl px-5 text-bone lg:px-10">
@@ -825,7 +857,7 @@ function Home() {
               </blockquote>
               <Link
                 to="/gallery"
-                className="eyebrow mt-9 inline-block border border-bone/40 px-7 py-4"
+                className="eyebrow mt-9 inline-block border border-bone/40 px-7 py-4 transition-colors hover:bg-bone/10"
               >
                 See the gallery
               </Link>

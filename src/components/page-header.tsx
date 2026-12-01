@@ -21,7 +21,7 @@ export function PageHeader({
   imagePosition?: "center" | "bottom" | "top";
 }) {
   return (
-    <section className="relative flex min-h-[62svh] items-end overflow-hidden">
+    <section className="hero-frame relative flex min-h-[62svh] items-end overflow-hidden">
       <ParallaxImage strength={36} className="absolute inset-0 h-full w-full">
         <img
           src={image}
@@ -38,7 +38,7 @@ export function PageHeader({
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-32 text-bone lg:px-10 lg:pb-20">
         <Reveal>
           <p className="eyebrow text-ochre">{eyebrow}</p>
-          <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,6vw,4.5rem)] leading-[0.98]">
+          <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,6.5vw,5rem)] leading-[0.98]">
             {title}
           </h1>
           {intro ? <p className="mt-6 max-w-xl leading-relaxed text-bone/80">{intro}</p> : null}
