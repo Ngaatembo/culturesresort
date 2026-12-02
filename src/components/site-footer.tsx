@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
 import { TikTokIcon } from "@/components/tiktok-icon";
 import { XIcon } from "@/components/x-icon";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
@@ -159,6 +159,10 @@ export function SiteFooter() {
                 Aura
               </span>
             </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-3 w-3 text-[#28d2ff] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </a>
         </p>
       </div>
