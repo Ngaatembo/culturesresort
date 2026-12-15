@@ -173,8 +173,10 @@ function Home() {
         const flattened: PreviewDish[] = data.food.flatMap((c) =>
           c.items.map((item) => ({ ...item, categoryTitle: c.title, categorySlug: c.slug })),
         );
+        // Dishes the team marked as featured come first; plain menu order fills any gap.
         const featured = flattened.filter((d) => d.featured);
-        setSignatureDishes((featured.length >= 3 ? featured : flattened).slice(0, 3));
+        const rest = flattened.filter((d) => !d.featured);
+        setSignatureDishes([...featured, ...rest].slice(0, 3));
       })
       .catch(() => setSignatureDishes([]));
   }, []);
@@ -495,7 +497,7 @@ function Home() {
                           className="eyebrow mt-3 flex w-full items-center justify-center gap-2 border border-bone/25 px-3 py-2.5 text-bone/85 transition-colors hover:bg-bone/10"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                          {has(String(dish.id)) ? "Added — add another" : "Add to enquiry"}
+                          {has(String(dish.id)) ? "Added — add another" : "Add to order"}
                         </button>
                       )}
                     </div>

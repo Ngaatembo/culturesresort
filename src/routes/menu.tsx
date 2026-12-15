@@ -36,6 +36,15 @@ export const Route = createFileRoute("/menu")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  // Load the menu on the server too, so search engines and link previews see the dishes
+  // instead of "Loading the menu…". Never fails the page: the component retries in the browser.
+  loader: async () => {
+    try {
+      return { menu: await getMenu() };
+    } catch {
+      return { menu: null };
+    }
+  },
   component: Menu,
 });
 
@@ -127,7 +136,10 @@ function Menu() {
   const foodImg = useSlotImage("food", images.feastPlatterMixed);
   const [course, setCourse] = useState<Course>("food");
   const [active, setActive] = useState<string>("all");
-  const [menuData, setMenuData] = useState<Record<MenuKind, MenuCategoryOut[]> | null>(null);
+  const { menu: initialMenu } = Route.useLoaderData();
+  const [menuData, setMenuData] = useState<Record<MenuKind, MenuCategoryOut[]> | null>(
+    initialMenu,
+  );
   const [error, setError] = useState<string | null>(null);
   const { add, has } = useOrder();
   // Which portion is selected for each multi-portion item, keyed by menu item id.
@@ -140,10 +152,11 @@ function Menu() {
   }, []);
 
   useEffect(() => {
+    if (initialMenu) return;
     getMenu()
       .then(setMenuData)
       .catch((err) => setError(err instanceof Error ? err.message : "Could not load the menu."));
-  }, []);
+  }, [initialMenu]);
 
   const categories = menuData?.[course] ?? [];
   const shown = active === "all" ? categories : categories.filter((c) => c.slug === active);
