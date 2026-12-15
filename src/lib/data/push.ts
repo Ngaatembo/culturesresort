@@ -351,3 +351,86 @@ export const sendTestPush = createServerFn({ method: "POST" })
     }
     return r;
   });
+
+/* ------------------------------------------------------------------ */
+/* Daily "still open" reminder                                         */
+/* ------------------------------------------------------------------ */
+
+/** Who gets the once-a-day summary of items nobody has handled yet. */
+export const REMINDER_PUSH_ROLES = ["owner", "manager"] as const;
+const REMINDER_DAY_KEY = "open_items_reminder_day";
+/** Harare is UTC+2 all year (no daylight saving). */
+const HARARE_OFFSET_MS = 2 * 60 * 60 * 1000;
+/** Earliest local hour the reminder may go out. */
+const REMINDER_HOUR = 8;
+/** Per-isolate throttle so ordinary page views don't each hit D1. */
+const RECHECK_MS = 10 * 60 * 1000;
+let lastReminderCheck = 0;
+
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+/**
+ * Sends owners and managers one push a day (from 8am Harare time) listing
+ * enquiries and bookings that are still waiting on someone. Orders are left
+ * out because staff handle them on WhatsApp. It runs
+ * off ordinary site traffic instead of a cron trigger, and claims the day in
+ * app_secrets first, so only one request per day ever sends it. Never throws.
+ */
+export async function maybeSendDailyOpenItemsReminder(): Promise<void> {
+  try {
+    const now = Date.now();
+    if (now - lastReminderCheck < RECHECK_MS) return;
+    lastReminderCheck = now;
+
+    const local = new Date(now + HARARE_OFFSET_MS);
+    if (local.getUTCHours() < REMINDER_HOUR) return;
+    const today = local.toISOString().slice(0, 10);
+
+    const db = getDb();
+    const claim = await db
+      .prepare(
+        `INSERT INTO app_secrets (key, value) VALUES (?, ?)
+         ON CONFLICT(key) DO UPDATE SET value = excluded.value
+         WHERE app_secrets.value != excluded.value`,
+      )
+      .bind(REMINDER_DAY_KEY, today)
+      .run();
+    if (!claim.meta?.changes) return;
+
+    const counts = await db
+      .prepare(
+        `SELECT
+           (SELECT COUNT(*) FROM enquiries WHERE status = 'new') AS enquiries,
+           (SELECT COUNT(*) FROM bookings WHERE status = 'pending') AS bookings,
+           (SELECT COUNT(*) FROM bookings WHERE status = 'pending'
+              AND event_date IS NOT NULL AND date(event_date) < date(?)) AS pastBookings`,
+      )
+      .bind(today)
+      .first<{ enquiries: number; bookings: number; pastBookings: number }>();
+    if (!counts) return;
+
+    const parts: string[] = [];
+    if (counts.enquiries) parts.push(plural(counts.enquiries, "new enquiry", "new enquiries"));
+    if (counts.bookings) {
+      const past = counts.pastBookings ? ` (${counts.pastBookings} already past)` : "";
+      parts.push(`${plural(counts.bookings, "pending booking", "pending bookings")}${past}`);
+    }
+    if (!parts.length) return;
+
+    const url = counts.enquiries ? "/admin/enquiries" : "/admin/reservations";
+    await broadcast(
+      REMINDER_PUSH_ROLES,
+      {
+        title: "Still waiting on a reply",
+        body: `${parts.join(", ")}. Please reply and update each one.`,
+        url,
+        tag: `open-items-${today}`,
+      },
+      "daily-reminder",
+    );
+  } catch (err) {
+    console.error("push: daily reminder failed", err);
+  }
+}
