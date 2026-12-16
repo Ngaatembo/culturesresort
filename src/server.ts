@@ -3,6 +3,12 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { maybeSendDailyOpenItemsReminder } from "./lib/data/push";
+import {
+  CSP_NONCE_HEADER,
+  createCspNonce,
+  httpsRedirectFor,
+  withSecurityHeaders,
+} from "./lib/security-headers";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,6 +53,19 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Send plain-http visits to https before doing any work.
+    const redirect = httpsRedirectFor(request);
+    if (redirect) return withSecurityHeaders(redirect);
+
+    // A fresh nonce per request lets the page's own scripts run under the
+    // Content Security Policy without allowing every inline script. It is
+    // passed to the router (see src/router.tsx) through a request header that
+    // we always overwrite, so a visitor can't supply their own.
+    const nonce = createCspNonce();
+    const headers = new Headers(request.headers);
+    headers.set(CSP_NONCE_HEADER, nonce);
+    request = new Request(request, { headers });
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
@@ -56,13 +75,16 @@ export default {
       if (typeof waitUntil === "function") {
         waitUntil.call(ctx, maybeSendDailyOpenItemsReminder());
       }
-      return await normalizeCatastrophicSsrResponse(response);
+      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response), nonce);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withSecurityHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+        nonce,
+      );
     }
   },
 };
