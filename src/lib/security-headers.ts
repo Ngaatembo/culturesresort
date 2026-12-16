@@ -10,7 +10,7 @@
 
 export const CSP_NONCE_HEADER = "x-cr-csp-nonce";
 
-const CSP_MODE: "report-only" | "enforce" = "report-only";
+const CSP_MODE: "report-only" | "enforce" = "enforce";
 
 /** Headers sent on every response, static or dynamic. */
 export const BASE_SECURITY_HEADERS: Record<string, string> = {
