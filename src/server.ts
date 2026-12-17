@@ -10,6 +10,12 @@ import {
   withSecurityHeaders,
 } from "./lib/security-headers";
 
+type NitroRequest = Request & {
+  runtime?: unknown;
+  ip?: string | undefined;
+  waitUntil?: ((p: Promise<unknown>) => void) | undefined;
+};
+
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
@@ -64,16 +70,27 @@ export default {
     const nonce = createCspNonce();
     const headers = new Headers(request.headers);
     headers.set(CSP_NONCE_HEADER, nonce);
-    request = new Request(request, { headers });
+    const original = request as NitroRequest;
+    const rebuilt = new Request(request, { headers }) as NitroRequest;
+    // Nitro hangs the Worker's context (waitUntil, runtime info, client IP) on
+    // the request object itself and calls this entry with the request alone,
+    // so carry those fields over to the rebuilt request.
+    rebuilt.runtime = original.runtime;
+    rebuilt.ip = original.ip;
+    rebuilt.waitUntil = original.waitUntil;
+    request = rebuilt;
 
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       // Once a day, remind owners/managers about enquiries and bookings
       // nobody has handled. Runs after the response so visitors never wait on it.
-      const waitUntil = (ctx as { waitUntil?: (p: Promise<unknown>) => void } | null)?.waitUntil;
+      // Nitro passes only the request, so waitUntil lives on the request;
+      // fall back to a ctx argument in case a runtime passes one.
+      const ctxWaitUntil = (ctx as { waitUntil?: (p: Promise<unknown>) => void } | null)?.waitUntil;
+      const waitUntil = original.waitUntil ?? (ctxWaitUntil ? ctxWaitUntil.bind(ctx) : undefined);
       if (typeof waitUntil === "function") {
-        waitUntil.call(ctx, maybeSendDailyOpenItemsReminder());
+        waitUntil(maybeSendDailyOpenItemsReminder());
       }
       return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response), nonce);
     } catch (error) {
