@@ -409,7 +409,7 @@ export const navLinks = [
 
 /** WebAura — the studio that designed and built this website. Change this one
  * value when WebAura moves to its permanent domain. */
-export const WEBAURA_URL = "https://webaura.ngaatendwew.workers.dev/";
+export const WEBAURA_URL = "https://webaura.co.zw/";
 
 /** Google Maps for the Cultures Resort listing. No API key needed. */
 export const MAPS_PLACE_ID = "ChIJMTkSNeOlMRkRoK7kK4kZYbE";
